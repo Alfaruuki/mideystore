@@ -1,2 +1,1 @@
-# mideystore
-mideyfoods store
+# Midey Food Store
