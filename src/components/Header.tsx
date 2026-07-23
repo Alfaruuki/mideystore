@@ -1,0 +1,238 @@
+'use client';
+
+import React, { useEffect, useState } from 'react';
+import Link from 'next/link';
+import Image from 'next/image';
+import { Search, ShoppingCart, User, ChevronDown, ChevronRight } from 'lucide-react';
+import { useCart } from '@/context/CartContext';
+
+const currencyOptions = [
+  { code: 'EUR', label: 'Euro', symbol: '€', flag: '🇪🇺' },
+  { code: 'NGN', label: 'Naira', symbol: '₦', flag: '🇳🇬' },
+  { code: 'USD', label: 'USD', symbol: '$', flag: '🇺🇸' },
+  { code: 'GBP', label: 'Pounds', symbol: '£', flag: '🇬🇧' },
+];
+
+const Header = () => {
+  const [selectedCurrency, setSelectedCurrency] = useState('EUR');
+  const [currencyMenuOpen, setCurrencyMenuOpen] = useState(false);
+  const [menuOpen, setMenuOpen] = useState(false);
+  const [allProductsOpen, setAllProductsOpen] = useState(false);
+  const [categorySearch, setCategorySearch] = useState('');
+  const { cart } = useCart && useCart();
+  const itemCount = Array.isArray(cart) ? cart.reduce((s, i) => s + (i.cartQuantity || 0), 0) : 0;
+
+  useEffect(() => {
+    const storedCurrency = window.localStorage.getItem('selectedCurrency');
+    if (storedCurrency) {
+      setSelectedCurrency(storedCurrency);
+    }
+  }, []);
+
+  const handleSelectCurrency = (code: string) => {
+    setSelectedCurrency(code);
+    window.localStorage.setItem('selectedCurrency', code);
+    setCurrencyMenuOpen(false);
+  };
+
+  const currentCurrency = currencyOptions.find((item) => item.code === selectedCurrency) ?? currencyOptions[0];
+
+  return (
+    <>
+      <header className="fixed top-0 left-0 right-0 z-50 border-b border-transparent">
+        {/* Main header row (white background) */}
+        <div className="flex items-center justify-between py-4 px-6 bg-white text-gray-900">
+          <Link href="/" className="flex flex-col items-center group cursor-pointer">
+            <div className="relative h-12 w-80">
+              <Image src="/image.png" alt="Mideyfoods" fill className="object-contain" priority />
+            </div>
+            <span className="mt-1 text-xs text-green-700 text-center">... Your sure way of eating healthy</span>
+          </Link>
+
+          <div className="hidden md:flex flex-1 max-w-2xl mx-12">
+            <div className="flex w-full bg-gray-100 rounded-md overflow-hidden border border-gray-200">
+              <div className="flex items-center pl-4 pr-2 text-gray-400">
+                <Search size={20} />
+              </div>
+              <input
+                type="text"
+                placeholder="Search African foods, spices, fashion and more"
+                className="w-full py-3 bg-blue-100/50 text-sm outline-none placeholder:text-gray-500"
+              />
+              <button className="bg-[#028014] text-white px-8 py-3 font-semibold text-sm hover:bg-[#016612] transition-colors">
+                Search
+                </button>
+
+            </div>
+          </div>
+
+          <div className="flex items-center gap-6 relative">
+            <div
+              className="hidden sm:flex items-center gap-3 border border-gray-200 rounded-md px-3 py-2 cursor-pointer hover:bg-gray-50"
+              onClick={() => setCurrencyMenuOpen((open) => !open)}
+            >
+              <span className="text-2xl leading-none font-medium">{currentCurrency.flag}</span>
+              <div className="flex flex-col leading-none text-xs space-y-0.5">
+                <span className="font-bold">Currency</span>
+                <span className="text-gray-600">{currentCurrency.code}</span>
+              </div>
+              <ChevronDown size={14} className="ml-1 text-gray-500" />
+            </div>
+
+            {currencyMenuOpen && (
+              <div className="absolute right-0 top-full mt-2 w-40 rounded-lg border border-gray-200 bg-white shadow-lg z-20">
+                {currencyOptions.map((currency) => (
+                  <button
+                    key={currency.code}
+                    type="button"
+                    onClick={() => handleSelectCurrency(currency.code)}
+                    className="w-full text-left px-4 py-3 hover:bg-gray-100"
+                  >
+                    <div className="flex items-center gap-2">
+                      <span className="text-xl font-semibold leading-none">{currency.flag}</span>
+                      <span className="ml-2 text-sm text-gray-700">{currency.label}</span>
+                    </div>
+                  </button>
+                ))}
+              </div>
+            )}
+
+            <Link href="/cart" className="relative">
+              <ShoppingCart size={28} className="text-[#0f2262]" />
+              <span className="absolute -top-1 -right-1 bg-red-500 text-white text-[10px] font-bold rounded-full h-5 w-5 flex items-center justify-center">
+                {itemCount}
+              </span>
+            </Link>
+
+            <div className="flex items-center gap-2 cursor-pointer">
+              <div className="bg-white rounded-full p-2 text-[#0f2262]">
+                <User size={20} />
+              </div>
+              <div className="hidden lg:flex items-center gap-1">
+                <span className="font-bold text-sm text-gray-900">Account</span>
+                <ChevronDown size={14} className="text-gray-500" />
+              </div>
+            </div>
+          </div>
+        </div>
+
+        {/* Top slim nav (moved below main row) */}
+        <div className="w-full bg-[#028014] border-t border-transparent">
+          <nav className="flex items-center gap-6 px-4 py-2 overflow-visible">
+            <div className="relative">
+              <button
+                aria-label="Menu"
+                className="p-2 rounded-md hover:bg-white/10"
+                onClick={() => setMenuOpen((open) => !open)}
+              >
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" className="text-white">
+                  <path d="M3 6h18M3 12h18M3 18h18" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" />
+                </svg>
+              </button>
+
+              {menuOpen && (
+                <>
+                  <div className="fixed inset-0 z-20" onClick={() => setMenuOpen(false)} />
+                  <div className="absolute top-full left-0 mt-2 w-56 bg-white rounded-lg shadow-lg border border-gray-200 z-30">
+                    <Link href="#" onClick={() => setMenuOpen(false)} className="flex items-center justify-between px-4 py-3 text-sm text-gray-700 hover:bg-[#028014] hover:text-white border-b border-gray-100">
+                      About Us
+                      <ChevronRight size={14} className="text-gray-400" />
+                    </Link>
+                    <Link href="#" onClick={() => setMenuOpen(false)} className="flex items-center justify-between px-4 py-3 text-sm text-gray-700 hover:bg-[#028014] hover:text-white border-b border-gray-100">
+                      How It Works
+                      <ChevronRight size={14} className="text-gray-400" />
+                    </Link>
+                    <Link href="/track-order" onClick={() => setMenuOpen(false)} className="flex items-center justify-between px-4 py-3 text-sm text-gray-700 hover:bg-[#028014] hover:text-white">
+                      Track Order
+                      <ChevronRight size={14} className="text-gray-400" />
+                    </Link>
+                  </div>
+                </>
+              )}
+            </div>
+
+            <ul className="flex items-center gap-6 whitespace-nowrap text-sm">
+              <li className="relative">
+                <button
+                  onClick={() => setAllProductsOpen(!allProductsOpen)}
+                  className="text-white/90 hover:text-white transition-colors flex items-center gap-1"
+                >
+                  All Products
+                  <ChevronDown size={12} className={`transition-transform ${allProductsOpen ? 'rotate-180' : ''}`} />
+                </button>
+
+                {allProductsOpen && (
+                  <>
+                    <div className="fixed inset-0 z-10" onClick={() => setAllProductsOpen(false)} />
+                    <div className="absolute top-full left-0 mt-3 w-72 bg-white rounded-xl shadow-xl border border-gray-200 z-20 p-5">
+                      {/* Logo */}
+                      <div className="flex items-center gap-3 mb-4 pb-4 border-b border-gray-100">
+                        <div className="w-10 h-10 rounded-lg overflow-hidden bg-gray-100 flex-shrink-0">
+                          <Image src="/image.png" alt="Mideyfoods" width={40} height={40} className="object-contain" />
+                        </div>
+                        <div>
+                          <p className="font-bold text-sm text-gray-800">Midey Foods</p>
+                          <p className="text-xs text-gray-400">Browse all categories</p>
+                        </div>
+                      </div>
+
+                      {/* Search */}
+                      <div className="relative mb-4">
+                        <Search size={16} className="absolute left-3 top-1/2 -translate-y-1/2 text-gray-400" />
+                        <input
+                          type="text"
+                          placeholder="Search categories..."
+                          value={categorySearch}
+                          onChange={(e) => setCategorySearch(e.target.value)}
+                          className="w-full pl-9 pr-3 py-2 text-sm border border-gray-200 rounded-lg bg-gray-50 focus:outline-none focus:border-[#028014] focus:ring-1 focus:ring-[#028014] transition-colors"
+                        />
+                      </div>
+
+                      {/* Categories */}
+                      <div className="space-y-1 max-h-64 overflow-y-auto">
+                        {[
+                          { name: 'Grains & Flours', slug: 'grains' },
+                          { name: 'Spices', slug: 'spices' },
+                          { name: 'Proteins', slug: 'proteins' },
+                          { name: 'Snacks', slug: 'snacks' },
+                          { name: 'Cooking Oils & Butters', slug: '' },
+                          { name: 'Tea', slug: '' },
+                        ]
+                          .filter(c => c.name.toLowerCase().includes(categorySearch.toLowerCase()))
+                          .map((cat) => (
+                            <Link
+                              key={cat.name}
+                              href={cat.slug ? `/category/${cat.slug}` : '#'}
+                              onClick={() => setAllProductsOpen(false)}
+                              className={`flex items-center justify-between px-3 py-2.5 rounded-lg text-sm transition-colors ${
+                                cat.slug
+                                  ? 'text-gray-700 hover:bg-[#028014] hover:text-white'
+                                  : 'text-gray-400 cursor-not-allowed'
+                              }`}
+                            >
+                              <span>{cat.name}</span>
+                              {cat.slug ? (
+                                <ChevronRight size={14} className="text-gray-400" />
+                              ) : (
+                                <span className="text-xs text-gray-300">Soon</span>
+                              )}
+                            </Link>
+                          ))}
+                      </div>
+                    </div>
+                  </>
+                )}
+              </li>
+              <li><a href="#" className="text-white/90 hover:text-white">About Us</a></li>
+              <li><a href="#" className="text-white/90 hover:text-white">How It Works</a></li>
+              <li><a href="/track-order" className="text-white/90 hover:text-white">Track Order</a></li>
+            </ul>
+          </nav>
+        </div>
+      </header>
+      <div className="h-24" aria-hidden="true" />
+    </>
+  );
+};
+
+export default Header;
