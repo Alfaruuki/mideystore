@@ -1,10 +1,11 @@
 'use client';
 
-import React, { useEffect, useState } from 'react';
+import React, { useEffect, useState, useRef } from 'react';
 import Link from 'next/link';
 import Image from 'next/image';
 import { Search, ShoppingCart, User, ChevronDown, ChevronRight } from 'lucide-react';
 import { useCart } from '@/context/CartContext';
+import { products } from '@/data/products';
 
 const currencyOptions = [
   { code: 'EUR', label: 'Euro', symbol: '€', flag: '🇪🇺' },
@@ -19,6 +20,11 @@ const Header = () => {
   const [menuOpen, setMenuOpen] = useState(false);
   const [allProductsOpen, setAllProductsOpen] = useState(false);
   const [categorySearch, setCategorySearch] = useState('');
+  const [searchQuery, setSearchQuery] = useState('');
+  const [showSearchSuggestions, setShowSearchSuggestions] = useState(false);
+  const [accountOpen, setAccountOpen] = useState(false);
+  const searchRef = useRef<HTMLDivElement>(null);
+  const accountRef = useRef<HTMLDivElement>(null);
   const { cart } = useCart && useCart();
   const itemCount = Array.isArray(cart) ? cart.reduce((s, i) => s + (i.cartQuantity || 0), 0) : 0;
 
@@ -37,6 +43,27 @@ const Header = () => {
 
   const currentCurrency = currencyOptions.find((item) => item.code === selectedCurrency) ?? currencyOptions[0];
 
+  const searchSuggestions = searchQuery.trim()
+    ? products.filter(p =>
+        p.name.toLowerCase().includes(searchQuery.toLowerCase()) ||
+        p.description.toLowerCase().includes(searchQuery.toLowerCase()) ||
+        p.category.toLowerCase().includes(searchQuery.toLowerCase())
+      ).slice(0, 8)
+    : [];
+
+  useEffect(() => {
+    function handleClickOutside(e: MouseEvent) {
+      if (searchRef.current && !searchRef.current.contains(e.target as Node)) {
+        setShowSearchSuggestions(false);
+      }
+      if (accountRef.current && !accountRef.current.contains(e.target as Node)) {
+        setAccountOpen(false);
+      }
+    }
+    document.addEventListener('mousedown', handleClickOutside);
+    return () => document.removeEventListener('mousedown', handleClickOutside);
+  }, []);
+
   return (
     <>
       <header className="fixed top-0 left-0 right-0 z-50 border-b border-transparent">
@@ -49,20 +76,68 @@ const Header = () => {
             <span className="mt-1 text-xs text-green-700 text-center">... Your sure way of eating healthy</span>
           </Link>
 
-          <div className="hidden md:flex flex-1 max-w-2xl mx-12">
-            <div className="flex w-full bg-gray-100 rounded-md overflow-hidden border border-gray-200">
-              <div className="flex items-center pl-4 pr-2 text-gray-400">
-                <Search size={20} />
-              </div>
-              <input
-                type="text"
-                placeholder="Search African foods, spices, fashion and more"
-                className="w-full py-3 bg-blue-100/50 text-sm outline-none placeholder:text-gray-500"
-              />
-              <button className="bg-[#028014] text-white px-8 py-3 font-semibold text-sm hover:bg-[#016612] transition-colors">
-                Search
+          <div className="hidden md:flex flex-1 max-w-2xl mx-12" ref={searchRef}>
+            <div className="relative w-full">
+              <div className="flex w-full bg-gray-100 rounded-md overflow-hidden border border-gray-200">
+                <div className="flex items-center pl-4 pr-2 text-gray-400">
+                  <Search size={20} />
+                </div>
+                <input
+                  type="text"
+                  placeholder="Search African foods, spices, fashion and more"
+                  value={searchQuery}
+                  onChange={(e) => { setSearchQuery(e.target.value); setShowSearchSuggestions(true); }}
+                  onFocus={() => setShowSearchSuggestions(true)}
+                  className="w-full py-3 bg-blue-100/50 text-sm outline-none placeholder:text-gray-500"
+                />
+                <button className="bg-[#028014] text-white px-8 py-3 font-semibold text-sm hover:bg-[#016612] transition-colors">
+                  Search
                 </button>
+              </div>
 
+              {/* Search Suggestions Dropdown */}
+              {showSearchSuggestions && searchSuggestions.length > 0 && (
+                <div className="absolute top-full left-0 right-0 mt-1 bg-white rounded-xl shadow-xl border border-gray-200 z-50 py-2 max-h-96 overflow-y-auto">
+                  {searchSuggestions.map((product) => (
+                    <Link
+                      key={product.id}
+                      href={`/products/${product.id}`}
+                      onClick={() => { setShowSearchSuggestions(false); setSearchQuery(''); }}
+                      className="flex items-center gap-3 px-4 py-2.5 hover:bg-gray-50 transition-colors"
+                    >
+                      <div className="w-10 h-10 rounded-lg bg-gray-100 overflow-hidden flex-shrink-0">
+                        {product.image ? (
+                          <img src={product.image} alt={product.name} className="w-full h-full object-contain p-1" />
+                        ) : (
+                          <div className="w-full h-full flex items-center justify-center text-gray-400 text-xs">🍽️</div>
+                        )}
+                      </div>
+                      <div className="flex-1 min-w-0">
+                        <p className="text-sm font-medium text-gray-800 truncate">{product.name}</p>
+                        <p className="text-xs text-gray-400">€{product.price.toFixed(2)} / {product.unit}</p>
+                      </div>
+                      <ChevronRight size={14} className="text-gray-300 flex-shrink-0" />
+                    </Link>
+                  ))}
+                  <div className="border-t border-gray-100 mt-1 pt-1 px-4 py-2">
+                    <Link
+                      href={`/collection/all`}
+                      onClick={() => { setShowSearchSuggestions(false); setSearchQuery(''); }}
+                      className="text-xs text-[#028014] font-semibold hover:underline"
+                    >
+                      View all {searchSuggestions.length} results →
+                    </Link>
+                  </div>
+                </div>
+              )}
+
+              {/* No results */}
+              {showSearchSuggestions && searchQuery.trim() && searchSuggestions.length === 0 && (
+                <div className="absolute top-full left-0 right-0 mt-1 bg-white rounded-xl shadow-xl border border-gray-200 z-50 p-6 text-center">
+                  <p className="text-sm text-gray-500">No products found for "{searchQuery}"</p>
+                  <p className="text-xs text-gray-400 mt-1">Try a different search term</p>
+                </div>
+              )}
             </div>
           </div>
 
@@ -104,14 +179,35 @@ const Header = () => {
               </span>
             </Link>
 
-            <div className="flex items-center gap-2 cursor-pointer">
-              <div className="bg-white rounded-full p-2 text-[#0f2262]">
-                <User size={20} />
+            <div className="relative" ref={accountRef}>
+              <div
+                className="flex items-center gap-2 cursor-pointer"
+                onClick={() => setAccountOpen(!accountOpen)}
+              >
+                <div className="bg-white rounded-full p-2 text-[#0f2262]">
+                  <User size={20} />
+                </div>
+                <div className="hidden lg:flex items-center gap-1">
+                  <span className="font-bold text-sm text-gray-900">Account</span>
+                  <ChevronDown size={14} className={`text-gray-500 transition-transform ${accountOpen ? 'rotate-180' : ''}`} />
+                </div>
               </div>
-              <div className="hidden lg:flex items-center gap-1">
-                <span className="font-bold text-sm text-gray-900">Account</span>
-                <ChevronDown size={14} className="text-gray-500" />
-              </div>
+
+              {accountOpen && (
+                <>
+                  <div className="fixed inset-0 z-10" onClick={() => setAccountOpen(false)} />
+                  <div className="absolute right-0 top-full mt-2 w-48 bg-white rounded-xl shadow-xl border border-gray-200 z-20 py-2">
+                    <Link
+                      href="/login"
+                      onClick={() => setAccountOpen(false)}
+                      className="flex items-center justify-between px-4 py-2.5 text-sm text-gray-700 hover:bg-[#028014] hover:text-white transition-colors"
+                    >
+                      Login
+                      <ChevronRight size={14} className="text-gray-400" />
+                    </Link>
+                  </div>
+                </>
+              )}
             </div>
           </div>
         </div>

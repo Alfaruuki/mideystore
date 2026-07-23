@@ -1,6 +1,6 @@
 'use client';
 
-import React, { createContext, useContext, useState, ReactNode } from 'react';
+import React, { createContext, useContext, useState, useEffect, ReactNode } from 'react';
 import { CartItem, Product } from '@/types/product';
 
 interface CartContextType {
@@ -10,12 +10,35 @@ interface CartContextType {
   updateQuantity: (productId: string, quantity: number) => void;
   clearCart: () => void;
   total: number;
+  itemCount: number;
+  cartLoaded: boolean;
 }
 
 const CartContext = createContext<CartContextType | undefined>(undefined);
 
 export function CartProvider({ children }: { children: ReactNode }) {
   const [cart, setCart] = useState<CartItem[]>([]);
+  const [cartLoaded, setCartLoaded] = useState(false);
+
+  // Load cart from localStorage on mount
+  useEffect(() => {
+    try {
+      const savedCart = window.localStorage.getItem('mideyCart');
+      if (savedCart) {
+        setCart(JSON.parse(savedCart));
+      }
+    } catch {
+      // ignore parse errors
+    }
+    setCartLoaded(true);
+  }, []);
+
+  // Save cart to localStorage whenever it changes
+  useEffect(() => {
+    if (cartLoaded) {
+      window.localStorage.setItem('mideyCart', JSON.stringify(cart));
+    }
+  }, [cart, cartLoaded]);
 
   const addToCart = (product: Product, quantity: number) => {
     setCart((prevCart) => {
@@ -52,10 +75,11 @@ export function CartProvider({ children }: { children: ReactNode }) {
   };
 
   const total = cart.reduce((sum, item) => sum + item.price * item.cartQuantity, 0);
+  const itemCount = cart.reduce((sum, item) => sum + item.cartQuantity, 0);
 
   return (
     <CartContext.Provider
-      value={{ cart, addToCart, removeFromCart, updateQuantity, clearCart, total }}
+      value={{ cart, addToCart, removeFromCart, updateQuantity, clearCart, total, itemCount, cartLoaded }}
     >
       {children}
     </CartContext.Provider>
