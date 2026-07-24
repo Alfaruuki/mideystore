@@ -35,46 +35,46 @@ export default function ProductCard({ product }: ProductCardProps) {
   };
 
   return (
-    <div className="border rounded-lg shadow-md overflow-hidden hover:shadow-lg transition-shadow bg-white group">
+    <div className="border rounded-lg shadow-sm overflow-hidden hover:shadow-md transition-shadow bg-white group">
       <Link href={`/products/${product.id}`}>
-        <div className="relative h-48 w-full bg-gray-100 overflow-hidden">
+        <div className="relative h-32 sm:h-48 w-full bg-gray-100 overflow-hidden">
           {product.image ? (
             <img src={product.image} alt={product.name} className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-300" />
           ) : (
             <div className="absolute inset-0 flex items-center justify-center text-gray-400">
-              <span className="text-sm">No image</span>
+              <span className="text-xs">No image</span>
             </div>
           )}
         </div>
 
-        <div className="p-3">
+        <div className="p-2 sm:p-3">
           <div className="flex items-center justify-between mb-1">
-            <h3 className="font-semibold text-sm text-gray-800 leading-tight">{product.name}</h3>
-            <div className="flex items-center gap-1 text-yellow-500 text-xs ml-2 shrink-0">
+            <h3 className="font-semibold text-xs sm:text-sm text-gray-800 leading-tight line-clamp-1">{product.name}</h3>
+            <div className="flex items-center gap-1 text-yellow-500 text-[10px] sm:text-xs ml-1 shrink-0">
               <span>{renderStars(product.rating || 0)}</span>
-              <span className="text-gray-400 text-xs">({product.reviews || 0})</span>
+              <span className="text-gray-400 text-[10px] sm:text-xs">({product.reviews || 0})</span>
             </div>
           </div>
 
-          <div className="text-sm font-bold text-[#028014] mb-2">
-            €{product.price.toFixed(2)} <span className="font-normal text-gray-500 text-xs">/ {product.unit || 'unit'}</span>
+          <div className="text-xs sm:text-sm font-bold text-[#028014] mb-1 sm:mb-2">
+            €{product.price.toFixed(2)} <span className="font-normal text-gray-500 text-[10px] sm:text-xs">/ {product.unit || 'unit'}</span>
           </div>
         </div>
       </Link>
 
-      <div className="px-3 pb-3">
+      <div className="px-2 pb-2 sm:px-3 sm:pb-3">
         <div className="flex items-center justify-between gap-1">
           <div className="flex items-center border border-gray-200 rounded-md">
             <button
               onClick={() => setQuantity(Math.max(1, quantity - 1))}
-              className="px-2 py-1 text-gray-500 hover:text-gray-800 hover:bg-gray-50 transition-colors text-sm"
+              className="px-1.5 sm:px-2 py-1 text-gray-500 hover:text-gray-800 hover:bg-gray-50 transition-colors text-xs sm:text-sm"
             >
               −
             </button>
-            <span className="px-2 py-1 text-sm font-medium text-gray-700 min-w-[20px] text-center">{quantity}</span>
+            <span className="px-1.5 sm:px-2 py-1 text-xs sm:text-sm font-medium text-gray-700 min-w-[16px] sm:min-w-[20px] text-center">{quantity}</span>
             <button
               onClick={() => setQuantity(quantity + 1)}
-              className="px-2 py-1 text-gray-500 hover:text-gray-800 hover:bg-gray-50 transition-colors text-sm"
+              className="px-1.5 sm:px-2 py-1 text-gray-500 hover:text-gray-800 hover:bg-gray-50 transition-colors text-xs sm:text-sm"
             >
               +
             </button>
@@ -82,15 +82,15 @@ export default function ProductCard({ product }: ProductCardProps) {
 
           <button
             onClick={handleLike}
-            className={`p-2 rounded-full transition-colors ${
+            className={`p-1.5 sm:p-2 rounded-full transition-colors ${
               liked ? 'text-red-500' : 'text-gray-400 hover:text-red-400'
             }`}
             aria-label={liked ? 'Remove from cart' : 'Add to cart'}
           >
             <svg
               xmlns="http://www.w3.org/2000/svg"
-              width="22"
-              height="22"
+              width="18 sm:22"
+              height="18 sm:22"
               viewBox="0 0 24 24"
               fill={liked ? 'currentColor' : 'none'}
               stroke="currentColor"

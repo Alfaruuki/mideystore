@@ -63,7 +63,7 @@ export default function Home() {
           ))}
         </div>
 
-        <div className="mt-8 grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 gap-6">
+        <div className="mt-8 grid grid-cols-2 sm:grid-cols-2 md:grid-cols-3 gap-3 sm:gap-6">
           {filteredProducts.length > 0 ? (
             filteredProducts.slice(0, 3).map((p) => (
               <ProductCard key={p.id} product={p} />
