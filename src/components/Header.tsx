@@ -70,10 +70,10 @@ const Header = () => {
         {/* Main header row (white background) */}
         <div className="flex items-center justify-between py-4 px-6 bg-white text-gray-900">
           <Link href="/" className="flex flex-col items-center group cursor-pointer">
-            <div className="relative h-12 w-80">
+            <div className="relative h-10 sm:h-12 w-48 sm:w-80">
               <Image src="/image.png" alt="Mideyfoods" fill className="object-contain" priority />
             </div>
-            <span className="mt-1 text-xs text-green-700 text-center">... Your sure way of eating healthy</span>
+            <span className="block mt-1 text-xs text-green-700 text-center">... Your sure way of eating healthy</span>
           </Link>
 
           <div className="hidden md:flex flex-1 max-w-2xl mx-12" ref={searchRef}>
@@ -141,37 +141,7 @@ const Header = () => {
             </div>
           </div>
 
-          <div className="flex items-center gap-6 relative">
-            <div
-              className="hidden sm:flex items-center gap-3 border border-gray-200 rounded-md px-3 py-2 cursor-pointer hover:bg-gray-50"
-              onClick={() => setCurrencyMenuOpen((open) => !open)}
-            >
-              <span className="text-2xl leading-none font-medium">{currentCurrency.flag}</span>
-              <div className="flex flex-col leading-none text-xs space-y-0.5">
-                <span className="font-bold">Currency</span>
-                <span className="text-gray-600">{currentCurrency.code}</span>
-              </div>
-              <ChevronDown size={14} className="ml-1 text-gray-500" />
-            </div>
-
-            {currencyMenuOpen && (
-              <div className="absolute right-0 top-full mt-2 w-40 rounded-lg border border-gray-200 bg-white shadow-lg z-20">
-                {currencyOptions.map((currency) => (
-                  <button
-                    key={currency.code}
-                    type="button"
-                    onClick={() => handleSelectCurrency(currency.code)}
-                    className="w-full text-left px-4 py-3 hover:bg-gray-100"
-                  >
-                    <div className="flex items-center gap-2">
-                      <span className="text-xl font-semibold leading-none">{currency.flag}</span>
-                      <span className="ml-2 text-sm text-gray-700">{currency.label}</span>
-                    </div>
-                  </button>
-                ))}
-              </div>
-            )}
-
+          <div className="flex items-center gap-3 sm:gap-6 relative">
             <Link href="/cart" className="relative">
               <ShoppingCart size={28} className="text-[#0f2262]" />
               <span className="absolute -top-1 -right-1 bg-red-500 text-white text-[10px] font-bold rounded-full h-5 w-5 flex items-center justify-center">
@@ -207,6 +177,46 @@ const Header = () => {
                     </Link>
                   </div>
                 </>
+              )}
+            </div>
+
+            <div className="relative">
+              <div
+                className="flex items-center gap-1 sm:gap-3 cursor-pointer"
+                onClick={() => setCurrencyMenuOpen((open) => !open)}
+              >
+                <img
+                  src={`https://flagcdn.com/w40/${currentCurrency.code === 'EUR' ? 'eu' : currentCurrency.code === 'NGN' ? 'ng' : currentCurrency.code === 'USD' ? 'us' : 'gb'}.png`}
+                  alt={currentCurrency.label}
+                  className="w-6 h-4 sm:w-8 sm:h-5 object-cover rounded-sm shadow-sm"
+                />
+                <div className="hidden sm:flex flex-col leading-none text-xs space-y-0.5">
+                  <span className="font-bold">Currency</span>
+                  <span className="text-gray-600">{currentCurrency.code}</span>
+                </div>
+                <ChevronDown size={14} className="hidden sm:block ml-1 text-gray-500" />
+              </div>
+
+              {currencyMenuOpen && (
+                <div className="absolute right-0 top-full mt-2 w-40 rounded-lg border border-gray-200 bg-white shadow-lg z-20">
+                  {currencyOptions.map((currency) => (
+                    <button
+                      key={currency.code}
+                      type="button"
+                      onClick={() => handleSelectCurrency(currency.code)}
+                      className="w-full text-left px-4 py-3 hover:bg-gray-100"
+                    >
+                      <div className="flex items-center gap-2">
+                        <img
+                          src={`https://flagcdn.com/w40/${currency.code === 'EUR' ? 'eu' : currency.code === 'NGN' ? 'ng' : currency.code === 'USD' ? 'us' : 'gb'}.png`}
+                          alt={currency.label}
+                          className="w-6 h-4 object-cover rounded-sm shadow-sm"
+                        />
+                        <span className="ml-2 text-sm text-gray-700">{currency.label}</span>
+                      </div>
+                    </button>
+                  ))}
+                </div>
               )}
             </div>
           </div>
