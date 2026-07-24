@@ -24,6 +24,7 @@ const Header = () => {
   const [showSearchSuggestions, setShowSearchSuggestions] = useState(false);
   const [accountOpen, setAccountOpen] = useState(false);
   const searchRef = useRef<HTMLDivElement>(null);
+  const mobileSearchRef = useRef<HTMLDivElement>(null);
   const accountRef = useRef<HTMLDivElement>(null);
   const { cart } = useCart && useCart();
   const itemCount = Array.isArray(cart) ? cart.reduce((s, i) => s + (i.cartQuantity || 0), 0) : 0;
@@ -53,7 +54,9 @@ const Header = () => {
 
   useEffect(() => {
     function handleClickOutside(e: MouseEvent) {
-      if (searchRef.current && !searchRef.current.contains(e.target as Node)) {
+      const isInsideSearch = (searchRef.current && searchRef.current.contains(e.target as Node)) ||
+                             (mobileSearchRef.current && mobileSearchRef.current.contains(e.target as Node));
+      if (!isInsideSearch) {
         setShowSearchSuggestions(false);
       }
       if (accountRef.current && !accountRef.current.contains(e.target as Node)) {
@@ -255,6 +258,72 @@ const Header = () => {
                   </div>
                 </>
               )}
+            </div>
+
+            {/* Mobile Search */}
+            <div className="md:hidden flex-1" ref={mobileSearchRef}>
+              <div className="relative w-full">
+                <div className="flex w-full bg-white/10 rounded-md overflow-hidden border border-white/20">
+                  <div className="flex items-center pl-3 pr-2 text-white/70">
+                    <Search size={18} />
+                  </div>
+                  <input
+                    type="text"
+                    placeholder="Search African foods, spices, fashion and more"
+                    value={searchQuery}
+                    onChange={(e) => { setSearchQuery(e.target.value); setShowSearchSuggestions(true); }}
+                    onFocus={() => setShowSearchSuggestions(true)}
+                    className="w-full py-2 bg-transparent text-sm text-white outline-none placeholder:text-white/60"
+                  />
+                  <button className="bg-white text-[#028014] px-4 py-2 font-semibold text-sm hover:bg-gray-100 transition-colors">
+                    Search
+                  </button>
+                </div>
+
+                {/* Search Suggestions Dropdown */}
+                {showSearchSuggestions && searchSuggestions.length > 0 && (
+                  <div className="absolute top-full left-0 right-0 mt-1 bg-white rounded-xl shadow-xl border border-gray-200 z-50 py-2 max-h-96 overflow-y-auto">
+                    {searchSuggestions.map((product) => (
+                      <Link
+                        key={product.id}
+                        href={`/products/${product.id}`}
+                        onClick={() => { setShowSearchSuggestions(false); setSearchQuery(''); }}
+                        className="flex items-center gap-3 px-4 py-2.5 hover:bg-gray-50 transition-colors"
+                      >
+                        <div className="w-10 h-10 rounded-lg bg-gray-100 overflow-hidden flex-shrink-0">
+                          {product.image ? (
+                            <img src={product.image} alt={product.name} className="w-full h-full object-contain p-1" />
+                          ) : (
+                            <div className="w-full h-full flex items-center justify-center text-gray-400 text-xs">🍽️</div>
+                          )}
+                        </div>
+                        <div className="flex-1 min-w-0">
+                          <p className="text-sm font-medium text-gray-800 truncate">{product.name}</p>
+                          <p className="text-xs text-gray-400">€{product.price.toFixed(2)} / {product.unit}</p>
+                        </div>
+                        <ChevronRight size={14} className="text-gray-300 flex-shrink-0" />
+                      </Link>
+                    ))}
+                    <div className="border-t border-gray-100 mt-1 pt-1 px-4 py-2">
+                      <Link
+                        href={`/collection/all`}
+                        onClick={() => { setShowSearchSuggestions(false); setSearchQuery(''); }}
+                        className="text-xs text-[#028014] font-semibold hover:underline"
+                      >
+                        View all {searchSuggestions.length} results →
+                      </Link>
+                    </div>
+                  </div>
+                )}
+
+                {/* No results */}
+                {showSearchSuggestions && searchQuery.trim() && searchSuggestions.length === 0 && (
+                  <div className="absolute top-full left-0 right-0 mt-1 bg-white rounded-xl shadow-xl border border-gray-200 z-50 p-6 text-center">
+                    <p className="text-sm text-gray-500">No products found for "{searchQuery}"</p>
+                    <p className="text-xs text-gray-400 mt-1">Try a different search term</p>
+                  </div>
+                )}
+              </div>
             </div>
 
             <ul className="flex items-center gap-6 whitespace-nowrap text-sm">
