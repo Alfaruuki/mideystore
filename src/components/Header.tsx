@@ -68,12 +68,12 @@ const Header = () => {
     <>
       <header className="fixed top-0 left-0 right-0 z-50 border-b border-transparent">
         {/* Main header row (white background) */}
-        <div className="flex items-center justify-between py-4 px-6 bg-white text-gray-900">
+        <div className="flex items-center justify-between py-4 px-4 sm:px-5 bg-white text-gray-900">
           <Link href="/" className="flex flex-col items-center group cursor-pointer">
             <div className="relative h-10 sm:h-12 w-48 sm:w-80">
               <Image src="/image.png" alt="Mideyfoods" fill className="object-contain" priority />
             </div>
-            <span className="block mt-1 text-xs text-green-700 text-center">... Your sure way of eating healthy</span>
+            <span className="block mt-1 text-[11px] text-green-700 text-center">... Your sure way of eating healthy</span>
           </Link>
 
           <div className="hidden md:flex flex-1 max-w-2xl mx-12" ref={searchRef}>
