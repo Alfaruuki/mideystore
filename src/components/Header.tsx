@@ -73,7 +73,7 @@ const Header = () => {
         {/* Main header row (white background) */}
         <div className="flex items-center justify-between py-4 px-2 sm:px-4 bg-white text-gray-900">
           <Link href="/" className="flex flex-col items-center group cursor-pointer">
-            <div className="relative h-10 sm:h-12 w-48 sm:w-80">
+            <div className="relative h-8 sm:h-10 w-40 sm:w-64">
               <Image src="/image.png" alt="Mideyfoods" fill className="object-contain" priority />
             </div>
             <span className="block mt-1 text-[10px] text-green-700 text-center">... Your sure way of eating healthy</span>
