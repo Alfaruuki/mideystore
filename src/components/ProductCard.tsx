@@ -83,17 +83,17 @@ export default function ProductCard({ product }: ProductCardProps) {
 
           <button
             onClick={handleLike}
-            className={`p-1 sm:p-1.5 sm:bg-gray-100 sm:rounded-full transition-colors ${
+            className={`p-1 sm:p-1.5 transition-colors ${
               liked 
                 ? 'text-red-500' 
-                : 'text-gray-700 hover:text-red-500'
+                : 'text-gray-800 hover:text-red-500'
             }`}
             aria-label={liked ? 'Remove from cart' : 'Add to cart'}
           >
             <svg
               xmlns="http://www.w3.org/2000/svg"
-              width="14 sm:18"
-              height="14 sm:18"
+              width="14 sm:20"
+              height="14 sm:20"
               viewBox="0 0 24 24"
               fill={liked ? 'currentColor' : 'none'}
               stroke="currentColor"
