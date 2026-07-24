@@ -47,12 +47,12 @@ export default function Home() {
           <a href="/collection/all" className="inline-flex items-center rounded-full bg-[#F44235] px-5 py-2 text-sm font-semibold text-white hover:bg-[#E53935] transition-colors">See all</a>
         </div>
 
-        <div className="mt-6 flex gap-3 flex-wrap">
+        <div className="mt-6 flex gap-3 overflow-x-auto pb-2 flex-nowrap md:flex-wrap">
           {categories.map((cat) => (
             <button
               key={cat}
               onClick={() => setActiveCategory(cat)}
-              className={`px-4 py-2 rounded-full text-sm ${
+              className={`px-4 py-2 rounded-full text-sm whitespace-nowrap ${
                 activeCategory === cat
                   ? "bg-[#FFEB3B] text-gray-900"
                   : "bg-gray-100 text-gray-700"
