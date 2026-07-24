@@ -326,7 +326,7 @@ const Header = () => {
               </div>
             </div>
 
-            <ul className="flex items-center gap-6 whitespace-nowrap text-sm">
+            <ul className="hidden md:flex items-center gap-6 whitespace-nowrap text-sm">
               <li className="relative">
                 <button
                   onClick={() => setAllProductsOpen(!allProductsOpen)}
