@@ -44,7 +44,7 @@ export default function Home() {
       <section className="max-w-7xl mx-auto px-6 py-12">
         <div className="flex items-center justify-between bg-[#028014] text-white px-6 py-4 rounded-lg -mx-6">
           <h3 className="text-2xl font-bold text-white">Products</h3>
-          <a href="#" className="inline-flex items-center rounded-full bg-[#F44235] px-5 py-2 text-sm font-semibold text-white hover:bg-[#E53935] transition-colors">See all</a>
+          <a href="/collection/all" className="inline-flex items-center rounded-full bg-[#F44235] px-5 py-2 text-sm font-semibold text-white hover:bg-[#E53935] transition-colors">See all</a>
         </div>
 
         <div className="mt-6 flex gap-3 flex-wrap">

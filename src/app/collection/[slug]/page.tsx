@@ -21,6 +21,17 @@ export default function CollectionPage() {
   const collection = collections[slug];
   const [sortBy, setSortBy] = useState('default');
   const [viewMode, setViewMode] = useState<'grid' | 'list'>('grid');
+  const [categoryFilter, setCategoryFilter] = useState('all');
+
+  const categories = [
+    { name: 'All Categories', slug: 'all' },
+    { name: 'Grains & Flours', slug: 'grains' },
+    { name: 'Spices', slug: 'spices' },
+    { name: 'Proteins', slug: 'proteins' },
+    { name: 'Snacks', slug: 'snacks' },
+    { name: 'Cooking Oils & Butters', slug: 'cooking-oils' },
+    { name: 'Tea', slug: 'tea' },
+  ];
 
   const collectionProducts = useMemo(() => {
     if (slug === 'all') return [...products];
@@ -35,7 +46,12 @@ export default function CollectionPage() {
     return list;
   }, [slug]);
 
-  const sortedProducts = [...collectionProducts].sort((a, b) => {
+  const filteredProducts = useMemo(() => {
+    if (categoryFilter === 'all') return collectionProducts;
+    return collectionProducts.filter(p => p.category === categoryFilter);
+  }, [collectionProducts, categoryFilter]);
+
+  const sortedProducts = [...filteredProducts].sort((a, b) => {
     if (sortBy === 'price-asc') return a.price - b.price;
     if (sortBy === 'price-desc') return b.price - a.price;
     if (sortBy === 'rating') return (b.rating || 0) - (a.rating || 0);
@@ -90,6 +106,15 @@ export default function CollectionPage() {
           <div className="flex flex-wrap items-center justify-between gap-4 mb-6 bg-white rounded-xl shadow-sm border p-4">
             <div className="flex items-center gap-3">
               <SlidersHorizontal size={18} className="text-gray-400" />
+              <select value={categoryFilter} onChange={e => setCategoryFilter(e.target.value)} className="text-sm border border-gray-200 rounded-lg px-3 py-2 bg-white text-gray-700 focus:outline-none focus:border-[#028014]">
+                <option value="all">All Categories</option>
+                <option value="grains">Grains & Flours</option>
+                <option value="spices">Spices</option>
+                <option value="proteins">Proteins</option>
+                <option value="snacks">Snacks</option>
+                <option value="cooking-oils">Cooking Oils & Butters</option>
+                <option value="tea">Tea</option>
+              </select>
               <select value={sortBy} onChange={e => setSortBy(e.target.value)} className="text-sm border border-gray-200 rounded-lg px-3 py-2 bg-white text-gray-700 focus:outline-none focus:border-[#028014]">
                 <option value="default">Sort by: Default</option>
                 <option value="price-asc">Price: Low to High</option>
@@ -101,7 +126,7 @@ export default function CollectionPage() {
             <div className="flex items-center gap-2">
               <button onClick={() => setViewMode('grid')} className={`p-2 rounded-lg transition-colors ${viewMode === 'grid' ? 'bg-[#028014]/10 text-[#028014]' : 'text-gray-400 hover:text-gray-600'}`}><Grid3X3 size={18} /></button>
               <button onClick={() => setViewMode('list')} className={`p-2 rounded-lg transition-colors ${viewMode === 'list' ? 'bg-[#028014]/10 text-[#028014]' : 'text-gray-400 hover:text-gray-600'}`}><List size={18} /></button>
-              <span className="text-sm text-gray-400 ml-2">{sortedProducts.length} products</span>
+              <span className="text-sm text-gray-400 ml-2">{sortedProducts.length} {sortedProducts.length === 1 ? 'product' : 'products'}</span>
             </div>
           </div>
 
