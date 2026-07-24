@@ -45,6 +45,31 @@ export default function ProductCard({ product }: ProductCardProps) {
               <span className="text-xs">No image</span>
             </div>
           )}
+          
+          {/* Heart icon positioned absolutely in top-right corner */}
+          <button
+            onClick={(e) => { e.preventDefault(); handleLike(); }}
+            className={`absolute top-2 right-2 p-2 sm:p-3 bg-white border-2 border-gray-900 rounded-full transition-all z-10 ${
+              liked 
+                ? 'bg-red-500 border-red-500 text-white scale-110 shadow-lg' 
+                : 'text-gray-900 hover:border-red-500 hover:scale-110'
+            }`}
+            aria-label={liked ? 'Remove from cart' : 'Add to cart'}
+          >
+            <svg
+              xmlns="http://www.w3.org/2000/svg"
+              width="20 sm:24"
+              height="20 sm:24"
+              viewBox="0 0 24 24"
+              fill={liked ? 'currentColor' : 'none'}
+              stroke="currentColor"
+              strokeWidth="2.5"
+              strokeLinecap="round"
+              strokeLinejoin="round"
+            >
+              <path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z" />
+            </svg>
+          </button>
         </div>
 
         <div className="p-2 sm:p-3">
@@ -81,30 +106,6 @@ export default function ProductCard({ product }: ProductCardProps) {
             </button>
           </div>
 
-          <button
-            onClick={handleLike}
-            className={`p-1 sm:p-2 transition-all ${
-              liked 
-                ? 'text-red-600 scale-110' 
-                : 'text-gray-900 hover:text-red-600 hover:scale-110'
-            }`}
-            aria-label={liked ? 'Remove from cart' : 'Add to cart'}
-          >
-            <svg
-              xmlns="http://www.w3.org/2000/svg"
-              width="16 sm:20"
-              height="16 sm:20"
-              viewBox="0 0 24 24"
-              fill={liked ? 'currentColor' : 'none'}
-              stroke="currentColor"
-              strokeWidth="2.5"
-              strokeLinecap="round"
-              strokeLinejoin="round"
-              className="drop-shadow-md"
-            >
-              <path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z" />
-            </svg>
-          </button>
         </div>
       </div>
     </div>
