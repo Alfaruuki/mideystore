@@ -90,8 +90,8 @@ export default function ProductCard({ product }: ProductCardProps) {
           >
             <svg
               xmlns="http://www.w3.org/2000/svg"
-              width="16 sm:20"
-              height="16 sm:20"
+              width="16 sm:22"
+              height="16 sm:22"
               viewBox="0 0 24 24"
               fill={liked ? 'currentColor' : 'none'}
               stroke="currentColor"
