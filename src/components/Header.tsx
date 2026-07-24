@@ -193,8 +193,8 @@ const Header = () => {
                   alt={currentCurrency.label}
                   className="w-6 h-4 sm:w-8 sm:h-5 object-cover rounded-sm shadow-sm"
                 />
-                <div className="hidden sm:flex flex-col leading-none text-xs space-y-0.5">
-                  <span className="font-bold">Currency</span>
+                <div className="flex flex-col leading-none text-xs space-y-0.5">
+                  <span className="hidden sm:block font-bold">Currency</span>
                   <span className="text-gray-600">{currentCurrency.code}</span>
                 </div>
                 <ChevronDown size={14} className="hidden sm:block ml-1 text-gray-500" />
