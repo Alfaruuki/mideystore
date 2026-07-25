@@ -13,12 +13,13 @@ export default function SignupPage() {
   const [email, setEmail] = useState('');
   const [phone, setPhone] = useState('');
   const [password, setPassword] = useState('');
+  const [confirmPassword, setConfirmPassword] = useState('');
   const [showPassword, setShowPassword] = useState(false);
   const [loading, setLoading] = useState(false);
-  const [errors, setErrors] = useState<{ fullName?: string; email?: string; phone?: string; password?: string }>({});
+  const [errors, setErrors] = useState<{ fullName?: string; email?: string; phone?: string; password?: string; confirmPassword?: string }>({});
 
   const validate = () => {
-    const newErrors: { fullName?: string; email?: string; phone?: string; password?: string } = {};
+    const newErrors: { fullName?: string; email?: string; phone?: string; password?: string; confirmPassword?: string } = {};
     if (!fullName.trim()) {
       newErrors.fullName = 'Full name is required';
     } else if (fullName.trim().length < 2) {
@@ -38,6 +39,11 @@ export default function SignupPage() {
       newErrors.password = 'Password is required';
     } else if (password.length < 6) {
       newErrors.password = 'Password must be at least 6 characters';
+    }
+    if (!confirmPassword) {
+      newErrors.confirmPassword = 'Please confirm your password';
+    } else if (password !== confirmPassword) {
+      newErrors.confirmPassword = 'Passwords do not match';
     }
     setErrors(newErrors);
     return Object.keys(newErrors).length === 0;
@@ -169,6 +175,24 @@ export default function SignupPage() {
                       </button>
                     </div>
                     {errors.password && <p className="text-xs text-red-500 mt-1.5">{errors.password}</p>}
+                  </div>
+
+                  {/* Confirm Password */}
+                  <div>
+                    <label className="block text-sm font-medium text-gray-700 mb-1.5">Confirm Password</label>
+                    <div className="relative">
+                      <Lock size={18} className="absolute left-3.5 top-1/2 -translate-y-1/2 text-gray-400" />
+                      <input
+                        type={showPassword ? 'text' : 'password'}
+                        value={confirmPassword}
+                        onChange={e => setConfirmPassword(e.target.value)}
+                        placeholder="Confirm your password"
+                        className={`w-full pl-10 pr-4 py-3 text-sm border rounded-xl bg-white focus:outline-none focus:ring-2 transition-colors ${
+                          errors.confirmPassword ? 'border-red-300 focus:ring-red-200' : 'border-gray-200 focus:ring-[#028014]/20 focus:border-[#028014]'
+                        }`}
+                      />
+                    </div>
+                    {errors.confirmPassword && <p className="text-xs text-red-500 mt-1.5">{errors.confirmPassword}</p>}
                   </div>
 
                   {/* Submit Button */}
