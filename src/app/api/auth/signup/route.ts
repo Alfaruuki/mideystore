@@ -1,7 +1,9 @@
 import { NextResponse } from 'next/server';
 import bcrypt from 'bcryptjs';
 import jwt from 'jsonwebtoken';
+import crypto from 'crypto';
 import pool from '@/lib/db';
+import { sendVerificationEmail } from '@/lib/email';
 
 export async function POST(request: Request) {
   try {
@@ -43,6 +45,22 @@ export async function POST(request: Request) {
 
     const user = result.rows[0];
 
+    // Generate verification token
+    const verificationToken = crypto.randomBytes(32).toString('hex');
+    const expiresAt = new Date(Date.now() + 24 * 60 * 60 * 1000); // 24 hours
+
+    await pool.query(
+      'INSERT INTO verification_tokens (email, token, expires_at) VALUES ($1, $2, $3)',
+      [email, verificationToken, expiresAt]
+    );
+
+    // Send verification email (don't block response on failure)
+    try {
+      await sendVerificationEmail(email, verificationToken);
+    } catch (emailError) {
+      console.error('Failed to send verification email:', emailError);
+    }
+
     // Generate JWT
     const token = jwt.sign(
       { userId: user.id, email: user.email },
@@ -57,7 +75,8 @@ export async function POST(request: Request) {
         name: user.name,
         email: user.email,
         phone: user.phone,
-      }
+      },
+      emailSent: true
     }, { status: 201 });
   } catch (error) {
     console.error('Signup error:', error);

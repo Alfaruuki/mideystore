@@ -16,7 +16,7 @@ export async function POST(request: Request) {
 
     // Find user
     const result = await pool.query(
-      'SELECT id, name, email, phone, password FROM users WHERE email = $1',
+      'SELECT id, name, email, phone, password, verified FROM users WHERE email = $1',
       [email]
     );
 
@@ -28,6 +28,14 @@ export async function POST(request: Request) {
     }
 
     const user = result.rows[0];
+
+    // Check if email is verified
+    if (!user.verified) {
+      return NextResponse.json(
+        { error: 'Please verify your email before logging in. Check your inbox for the verification link.' },
+        { status: 403 }
+      );
+    }
 
     // Verify password
     const isValid = await bcrypt.compare(password, user.password);
