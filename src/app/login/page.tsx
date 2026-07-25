@@ -14,6 +14,7 @@ export default function LoginPage() {
   const [showPassword, setShowPassword] = useState(false);
   const [rememberMe, setRememberMe] = useState(false);
   const [loading, setLoading] = useState(false);
+  const [error, setError] = useState('');
   const [errors, setErrors] = useState<{ email?: string; password?: string }>({});
 
   const validate = () => {
@@ -36,10 +37,30 @@ export default function LoginPage() {
     e.preventDefault();
     if (!validate()) return;
     setLoading(true);
-    // Simulate authentication
-    await new Promise(resolve => setTimeout(resolve, 1500));
-    setLoading(false);
-    router.push('/');
+    setError('');
+
+    try {
+      const res = await fetch('/api/auth/login', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ email, password }),
+      });
+
+      const data = await res.json();
+
+      if (!res.ok) {
+        setError(data.error || 'Login failed');
+        setLoading(false);
+        return;
+      }
+
+      localStorage.setItem('mideyToken', data.token);
+      localStorage.setItem('mideyUser', JSON.stringify(data.user));
+      router.push('/');
+    } catch (err) {
+      setError('Connection error. Please try again.');
+      setLoading(false);
+    }
   };
 
   return (
@@ -124,6 +145,12 @@ export default function LoginPage() {
                     </div>
                     {errors.password && <p className="text-xs text-red-500 mt-1.5">{errors.password}</p>}
                   </div>
+
+                  {error && (
+                    <div className="bg-red-50 border border-red-200 rounded-xl p-3">
+                      <p className="text-xs text-red-600">{error}</p>
+                    </div>
+                  )}
 
                   {/* Remember Me & Forgot Password */}
                   <div className="flex items-center justify-between">

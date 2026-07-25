@@ -9,6 +9,7 @@ import Footer from '@/components/Footer';
 
 export default function SignupPage() {
   const router = useRouter();
+  const [error, setError] = useState('');
   const [fullName, setFullName] = useState('');
   const [email, setEmail] = useState('');
   const [phone, setPhone] = useState('');
@@ -53,9 +54,36 @@ export default function SignupPage() {
     e.preventDefault();
     if (!validate()) return;
     setLoading(true);
-    await new Promise(resolve => setTimeout(resolve, 1500));
-    setLoading(false);
-    router.push('/');
+    setError('');
+
+    try {
+      const res = await fetch('/api/auth/signup', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({
+          name: fullName,
+          email,
+          phone,
+          password
+        }),
+      });
+
+      const data = await res.json();
+
+      if (!res.ok) {
+        setError(data.error || 'Signup failed');
+        setLoading(false);
+        return;
+      }
+
+      // Store token and user data
+      localStorage.setItem('mideyToken', data.token);
+      localStorage.setItem('mideyUser', JSON.stringify(data.user));
+      router.push('/');
+    } catch (err) {
+      setError('Connection error. Please try again.');
+      setLoading(false);
+    }
   };
 
   return (
@@ -176,6 +204,12 @@ export default function SignupPage() {
                     </div>
                     {errors.password && <p className="text-xs text-red-500 mt-1.5">{errors.password}</p>}
                   </div>
+
+                  {error && (
+                    <div className="bg-red-50 border border-red-200 rounded-xl p-3">
+                      <p className="text-xs text-red-600">{error}</p>
+                    </div>
+                  )}
 
                   {/* Confirm Password */}
                   <div>
