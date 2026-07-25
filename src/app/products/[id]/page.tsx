@@ -34,7 +34,7 @@ export default function ProductDetailPage() {
     return (
       <>
         <Header />
-        <div className="min-h-screen flex items-center justify-center pt-12">
+        <div className="min-h-screen flex items-center justify-center">
           <div className="text-center">
             <AlertCircle size={48} className="mx-auto text-gray-400 mb-4" />
             <h1 className="text-2xl font-bold text-gray-800 mb-2">Product Not Found</h1>
@@ -97,7 +97,7 @@ export default function ProductDetailPage() {
   return (
     <>
       <Header />
-      <div className="min-h-screen bg-gray-50 pt-12">
+      <div className="min-h-screen bg-gray-50">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 py-6">
           {/* Breadcrumb */}
           <nav className="flex items-center gap-2 text-sm text-gray-500 mb-6">
