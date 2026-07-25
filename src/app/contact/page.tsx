@@ -90,19 +90,16 @@ const emails = [
 ];
 
 const phones = [
-  { label: 'Customer Support', number: '+1 (555) 123-4567' },
-  { label: 'Sales', number: '+1 (555) 987-6543' },
+  { label: 'Customer Support', number: '+31 6 589 518 51' },
+  { label: 'Sales', number: '+31 6 589 518 51' },
   { label: 'International Office', number: '+31 6 589 518 51' },
   { label: 'WhatsApp Business', number: '+31 6 589 518 51' }
 ];
 
 const socialLinks = [
-  { label: 'Official Website', url: 'https://mideyfoods.com' },
-  { label: 'LinkedIn', url: 'https://linkedin.com/company/mideyfoods' },
-  { label: 'Facebook', url: 'https://facebook.com/mideyfoods' },
-  { label: 'Instagram', url: 'https://instagram.com/mideyfoods' },
-  { label: 'X (Twitter)', url: 'https://twitter.com/mideyfoods' },
-  { label: 'YouTube', url: 'https://youtube.com/@mideyfoods' }
+  { label: 'Facebook', url: 'https://www.facebook.com/share/1D6bcGNGK4/' },
+  { label: 'Instagram', url: 'https://www.instagram.com/mideyfoodsltd' },
+  { label: 'TikTok', url: 'https://tiktok.com/@mideyfoods' }
 ];
 
 const trustIndicators = [
