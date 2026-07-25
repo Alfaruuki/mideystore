@@ -49,13 +49,13 @@ export default function LoginPage() {
         <div className="max-w-7xl mx-auto px-4 sm:px-6 py-8">
           <div className="grid grid-cols-1 lg:grid-cols-[55%_45%] gap-8 min-h-[calc(100vh-12rem)]">
             {/* Left: Hero Image */}
-            <div className="hidden lg:block relative rounded-2xl overflow-hidden bg-gradient-to-br from-[#028014] to-[#04a31a]">
+            <div className="hidden lg:block relative rounded-2xl overflow-hidden">
               <img
                 src="/foodbasket.jpeg"
                 alt="African agriculture and trade"
-                className="absolute inset-0 w-full h-full object-cover opacity-40"
+                className="absolute inset-0 w-full h-full object-cover"
               />
-              <div className="absolute inset-0 bg-gradient-to-t from-black/30 via-transparent to-transparent" />
+              <div className="absolute inset-0 bg-gradient-to-t from-black/50 via-black/10 to-transparent" />
               <div className="absolute bottom-0 left-0 right-0 p-10 text-white">
                 <h2 className="text-3xl font-bold mb-2">Midey Foods</h2>
                 <p className="text-white/80 text-sm max-w-md">Connecting you to authentic African products from trusted suppliers.</p>
