@@ -58,11 +58,18 @@ const whoWeServe = [
 
 const offices = [
   {
-    name: 'Main Office',
+    name: 'Main Office (Europe)',
     address: 'Rotterdam',
     city: 'Rotterdam',
     country: 'Netherlands',
     map: 'https://maps.google.com/?q=Rotterdam+Netherlands'
+  },
+  {
+    name: 'Nigeria Office',
+    address: 'Mushin',
+    city: 'Lagos',
+    country: 'Nigeria',
+    map: 'https://maps.google.com/?q=Mushin+Lagos+Nigeria'
   }
 ];
 
@@ -545,11 +552,11 @@ export default function ContactPage() {
           <div className="max-w-7xl mx-auto px-4 sm:px-6">
             <div className="text-center mb-12">
               <h2 className="text-3xl sm:text-4xl font-bold text-gray-900 mb-4">Our Locations</h2>
-              <p className="text-lg text-gray-600">Find us in major trade hubs across Africa and North America.</p>
+              <p className="text-lg text-gray-600">Find us in Europe and Africa.</p>
             </div>
             <div className="rounded-2xl overflow-hidden shadow-lg border border-gray-200">
               <iframe
-                src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d193595.91477031382!2d-74.11976210448229!3d40.69740344246676!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x89c24fa5d33f083b%3A0xc80b8f06e177fe62!2sNew%20York%2C%20NY%2C%20USA!5e0!3m2!1sen!2s!4v1!4m1!1e1"
+                src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d389928.41542967956!2d4.336926675591082!3d51.92959463237058!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x47c4375e12fc0e05%3A0xd55ea6deb022bf3d!2sRotterdam%2C%20Netherlands!5e0!3m2!1sen!2s!4v1!4m1!1e1"
                 width="100%"
                 height="450"
                 style={{ border: 0 }}
