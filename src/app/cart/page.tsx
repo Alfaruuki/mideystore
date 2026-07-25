@@ -12,7 +12,7 @@ export default function CartPage() {
   const [couponCode, setCouponCode] = useState('');
   const [couponApplied, setCouponApplied] = useState(false);
   const [deliveryMethod, setDeliveryMethod] = useState<'pickup' | 'netherlands' | 'outside-nl'>('pickup');
-  const [address, setAddress] = useState({ street: '', city: '', postcode: '', country: '', email: '', phone: '' });
+  const [address, setAddress] = useState({ street: '', city: '', postcode: '', country: 'Netherlands', email: '', phone: '' });
 
   useEffect(() => {
     // Pre-fill from localStorage if user is logged in
