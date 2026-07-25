@@ -11,8 +11,19 @@ export default function CartPage() {
   const { cart, removeFromCart, updateQuantity, total, itemCount, cartLoaded } = useCart();
   const [couponCode, setCouponCode] = useState('');
   const [couponApplied, setCouponApplied] = useState(false);
+  const [deliveryMethod, setDeliveryMethod] = useState<'pickup' | 'netherlands' | 'outside-nl'>('pickup');
 
+  const getDeliveryFee = () => {
+    switch (deliveryMethod) {
+      case 'netherlands': return 6.50;
+      case 'outside-nl': return 16.00;
+      default: return 0;
+    }
+  };
+
+  const deliveryFee = getDeliveryFee();
   const discount = couponApplied ? total * 0.1 : 0;
+  const grandTotal = total + deliveryFee - discount;
 
   // Group cart items by "seller" (we'll use category as proxy for seller grouping)
   const sellerGroups = cart.reduce<Record<string, typeof cart>>((groups, item) => {
@@ -186,9 +197,58 @@ export default function CartPage() {
                         <span className="text-gray-500">Subtotal ({itemCount} items)</span>
                         <span className="font-semibold text-gray-800">€{total.toFixed(2)}</span>
                       </div>
-                      <div className="flex justify-between">
-                        <span className="text-gray-500">Shipping</span>
-                        <span className="text-gray-400">Calculated at Checkout</span>
+                      <div>
+                        <div className="space-y-2 mb-3">
+                          <p className="text-xs font-semibold text-gray-500 uppercase tracking-wide mb-2">Delivery Method</p>
+                          <label className={`flex items-center gap-3 p-3 border rounded-lg cursor-pointer transition-colors ${deliveryMethod === 'pickup' ? 'border-[#028014] bg-[#028014]/5' : 'border-gray-200 hover:border-gray-300'}`}>
+                            <input
+                              type="radio"
+                              name="delivery"
+                              value="pickup"
+                              checked={deliveryMethod === 'pickup'}
+                              onChange={() => setDeliveryMethod('pickup')}
+                              className="h-4 w-4 text-[#028014] focus:ring-[#028014]"
+                            />
+                            <div className="flex-1">
+                              <p className="text-sm font-medium text-gray-800">Pickup / Personal Arrangement</p>
+                              <p className="text-xs text-green-600 font-medium">Free</p>
+                            </div>
+                          </label>
+                          <label className={`flex items-center gap-3 p-3 border rounded-lg cursor-pointer transition-colors ${deliveryMethod === 'netherlands' ? 'border-[#028014] bg-[#028014]/5' : 'border-gray-200 hover:border-gray-300'}`}>
+                            <input
+                              type="radio"
+                              name="delivery"
+                              value="netherlands"
+                              checked={deliveryMethod === 'netherlands'}
+                              onChange={() => setDeliveryMethod('netherlands')}
+                              className="h-4 w-4 text-[#028014] focus:ring-[#028014]"
+                            />
+                            <div className="flex-1">
+                              <p className="text-sm font-medium text-gray-800">Deliver to Netherlands</p>
+                              <p className="text-xs text-gray-400">€6.50</p>
+                            </div>
+                          </label>
+                          <label className={`flex items-center gap-3 p-3 border rounded-lg cursor-pointer transition-colors ${deliveryMethod === 'outside-nl' ? 'border-[#028014] bg-[#028014]/5' : 'border-gray-200 hover:border-gray-300'}`}>
+                            <input
+                              type="radio"
+                              name="delivery"
+                              value="outside-nl"
+                              checked={deliveryMethod === 'outside-nl'}
+                              onChange={() => setDeliveryMethod('outside-nl')}
+                              className="h-4 w-4 text-[#028014] focus:ring-[#028014]"
+                            />
+                            <div className="flex-1">
+                              <p className="text-sm font-medium text-gray-800">Deliver outside Netherlands</p>
+                              <p className="text-xs text-gray-400">€16.00</p>
+                            </div>
+                          </label>
+                        </div>
+                        <div className="flex justify-between pt-2 border-t border-gray-100">
+                          <span className="text-gray-500">Shipping</span>
+                          <span className={`font-semibold ${deliveryFee === 0 ? 'text-green-600' : 'text-gray-800'}`}>
+                            {deliveryFee === 0 ? 'Free' : `€${deliveryFee.toFixed(2)}`}
+                          </span>
+                        </div>
                       </div>
                       <div className="flex justify-between">
                         <span className="text-gray-500">Taxes</span>
@@ -228,7 +288,7 @@ export default function CartPage() {
                     <div className="border-t border-gray-100 mt-5 pt-5">
                       <div className="flex justify-between items-baseline">
                         <span className="text-base font-bold text-gray-900">Grand Total</span>
-                        <span className="text-2xl font-bold text-[#028014]">€{total.toFixed(2)}</span>
+                        <span className="text-2xl font-bold text-[#028014]">€{grandTotal.toFixed(2)}</span>
                       </div>
                       <p className="text-[11px] text-gray-400 mt-2">Final shipping costs and taxes will be calculated during checkout.</p>
                     </div>
