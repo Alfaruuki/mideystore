@@ -544,7 +544,11 @@ export default function ContactPage() {
                       <div>
                         <p className="font-semibold text-gray-900">Monday – Friday</p>
                         <p className="text-sm text-gray-500 mt-1">9:00 AM – 5:00 PM (WAT)</p>
-                        <p className="text-xs text-gray-400 mt-2">Average response within 24 business hours.</p>
+                        <p className="font-semibold text-gray-900 mt-3">Saturday</p>
+                        <p className="text-sm text-gray-500 mt-1">10:00 AM – 3:00 PM (WAT)</p>
+                        <p className="font-semibold text-gray-900 mt-3">Sunday</p>
+                        <p className="text-sm text-gray-500 mt-1">Closed</p>
+                        <p className="text-xs text-gray-400 mt-3">Average response within 24 business hours.</p>
                       </div>
                     </div>
                   </div>
