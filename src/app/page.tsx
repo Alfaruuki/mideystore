@@ -30,7 +30,7 @@ export default function Home() {
     "Spices": "spices",
     "Proteins": "proteins",
     "Snacks": "snacks",
-    "Cooking Oils & Butters": "",
+    "Cooking Oils & Butters": "cooking-oils",
     "Tea": "",
   };
 

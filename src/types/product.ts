@@ -7,7 +7,7 @@ export interface Product {
   discount?: number;
   image: string;
   images?: string[];
-  category: 'grains' | 'spices' | 'proteins' | 'beverages' | 'snacks' | 'other';
+  category: 'grains' | 'spices' | 'proteins' | 'beverages' | 'snacks' | 'other' | 'cooking-oils';
   inStock: boolean;
   stockLevel?: 'low' | 'medium' | 'high';
   quantity?: number;

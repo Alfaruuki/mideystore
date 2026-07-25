@@ -22,7 +22,7 @@ const slugToCategory: Record<string, string> = {
   spices: 'spices',
   proteins: 'proteins',
   snacks: 'snacks',
-  'cooking-oils': '',
+  'cooking-oils': 'cooking-oils',
   tea: '',
 };
 
