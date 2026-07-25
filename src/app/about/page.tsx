@@ -52,9 +52,9 @@ export default function AboutPage() {
   return (
     <>
       <Header />
-      <main className="min-h-screen bg-white pt-24">
+      <main className="min-h-screen bg-white">
         {/* ─── 1. HERO ──────────────────────────────────────────────────────── */}
-        <section className="relative overflow-hidden bg-gradient-to-br from-[#028014] via-[#026b11] to-[#014a0c] flex items-center">
+        <section className="relative overflow-hidden bg-gradient-to-br from-[#028014] via-[#026b11] to-[#014a0c] flex items-center pt-24">
           <div className="absolute inset-0">
             <div className="absolute inset-0 bg-[url('/foodbasket.jpeg')] bg-cover bg-center opacity-15" />
             <div className="absolute inset-0 bg-gradient-to-r from-black/50 via-black/30 to-transparent" />
