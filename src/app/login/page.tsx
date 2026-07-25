@@ -45,7 +45,7 @@ export default function LoginPage() {
   return (
     <>
       <Header />
-      <div className="min-h-screen bg-gray-50 lg:-mt-[4.5rem]">
+      <div className="min-h-screen bg-gray-50 -mt-[4.5rem]">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 py-8">
           <div className="grid grid-cols-1 lg:grid-cols-[55%_45%] gap-8 min-h-[calc(100vh-12rem)]">
             {/* Left: Hero Image */}
