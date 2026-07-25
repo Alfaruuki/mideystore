@@ -23,6 +23,7 @@ const Header = () => {
   const [searchQuery, setSearchQuery] = useState('');
   const [showSearchSuggestions, setShowSearchSuggestions] = useState(false);
   const [accountOpen, setAccountOpen] = useState(false);
+  const [userName, setUserName] = useState<string | null>(null);
   const searchRef = useRef<HTMLDivElement>(null);
   const mobileSearchRef = useRef<HTMLDivElement>(null);
   const accountRef = useRef<HTMLDivElement>(null);
@@ -34,7 +35,28 @@ const Header = () => {
     if (storedCurrency) {
       setSelectedCurrency(storedCurrency);
     }
+    // Fetch user from API using stored token
+    const token = window.localStorage.getItem('mideyToken');
+    if (token) {
+      fetch('/api/auth/me', {
+        headers: { 'Authorization': `Bearer ${token}` }
+      })
+        .then(res => res.json())
+        .then(data => {
+          if (data.user) {
+            setUserName(data.user.name.split(' ')[0]);
+          }
+        })
+        .catch(() => {});
+    }
   }, []);
+
+  const handleLogout = () => {
+    localStorage.removeItem('mideyToken');
+    localStorage.removeItem('mideyUser');
+    setUserName(null);
+    setAccountOpen(false);
+  };
 
   const handleSelectCurrency = (code: string) => {
     setSelectedCurrency(code);
@@ -161,7 +183,9 @@ const Header = () => {
                   <User size={20} />
                 </div>
                 <div className="hidden lg:flex items-center gap-1">
-                  <span className="font-bold text-sm text-gray-900">Account</span>
+                  <span className="font-bold text-sm text-gray-900">
+                    {userName ? `Hi, ${userName}` : 'Account'}
+                  </span>
                   <ChevronDown size={14} className={`text-gray-500 transition-transform ${accountOpen ? 'rotate-180' : ''}`} />
                 </div>
               </div>
@@ -170,14 +194,24 @@ const Header = () => {
                 <>
                   <div className="fixed inset-0 z-10" onClick={() => setAccountOpen(false)} />
                   <div className="absolute right-0 top-full mt-2 w-48 bg-white rounded-xl shadow-xl border border-gray-200 z-20 py-2">
-                    <Link
-                      href="/login"
-                      onClick={() => setAccountOpen(false)}
-                      className="flex items-center justify-between px-4 py-2.5 text-sm text-gray-700 hover:bg-[#028014] hover:text-white transition-colors"
-                    >
-                      Login
-                      <ChevronRight size={14} className="text-gray-400" />
-                    </Link>
+                    {userName ? (
+                      <button
+                        onClick={handleLogout}
+                        className="w-full flex items-center justify-between px-4 py-2.5 text-sm text-gray-700 hover:bg-[#028014] hover:text-white transition-colors"
+                      >
+                        Logout
+                        <ChevronRight size={14} className="text-gray-400" />
+                      </button>
+                    ) : (
+                      <Link
+                        href="/login"
+                        onClick={() => setAccountOpen(false)}
+                        className="flex items-center justify-between px-4 py-2.5 text-sm text-gray-700 hover:bg-[#028014] hover:text-white transition-colors"
+                      >
+                        Login
+                        <ChevronRight size={14} className="text-gray-400" />
+                      </Link>
+                    )}
                   </div>
                 </>
               )}
