@@ -1,6 +1,6 @@
 'use client';
 
-import { useState } from 'react';
+import { useState, useEffect } from 'react';
 import { useRouter } from 'next/navigation';
 import Link from 'next/link';
 import { ArrowLeft, Eye, EyeOff, Loader2, Mail, Lock, User, Phone } from 'lucide-react';
@@ -9,6 +9,13 @@ import Footer from '@/components/Footer';
 
 export default function SignupPage() {
   const router = useRouter();
+
+  useEffect(() => {
+    if (localStorage.getItem('mideyToken')) {
+      router.replace('/');
+    }
+  }, [router]);
+
   const [error, setError] = useState('');
   const [fullName, setFullName] = useState('');
   const [email, setEmail] = useState('');

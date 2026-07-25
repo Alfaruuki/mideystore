@@ -1,6 +1,6 @@
 'use client';
 
-import { useState } from 'react';
+import { useState, useEffect } from 'react';
 import { useRouter } from 'next/navigation';
 import Link from 'next/link';
 import { ArrowLeft, Eye, EyeOff, Loader2, Mail, Lock } from 'lucide-react';
@@ -9,6 +9,13 @@ import Footer from '@/components/Footer';
 
 export default function LoginPage() {
   const router = useRouter();
+
+  useEffect(() => {
+    if (localStorage.getItem('mideyToken')) {
+      router.replace('/');
+    }
+  }, [router]);
+
   const [email, setEmail] = useState('');
   const [password, setPassword] = useState('');
   const [showPassword, setShowPassword] = useState(false);
