@@ -44,17 +44,17 @@ export default function CartPage() {
       <>
         <Header />
         <div className="min-h-screen bg-gray-50 -mt-20">
-          <div className="max-w-7xl mx-auto px-4 sm:px-6 py-8">
+          <div className="max-w-7xl mx-auto px-4 sm:px-6 py-6">
             <div className="animate-pulse">
-              <div className="h-8 bg-gray-200 rounded w-48 mb-2" />
-              <div className="h-4 bg-gray-200 rounded w-72 mb-8" />
-              <div className="grid grid-cols-1 lg:grid-cols-3 gap-8">
-                <div className="lg:col-span-2 space-y-4">
+              <div className="h-6 bg-gray-200 rounded w-36 mb-2" />
+              <div className="h-3 bg-gray-200 rounded w-56 mb-6" />
+              <div className="grid grid-cols-1 lg:grid-cols-3 gap-4 sm:gap-8">
+                <div className="lg:col-span-2 space-y-3 sm:space-y-4">
                   {[1, 2, 3].map(i => (
-                    <div key={i} className="h-32 bg-gray-200 rounded-xl" />
+                    <div key={i} className="h-24 sm:h-32 bg-gray-200 rounded-xl" />
                   ))}
                 </div>
-                <div className="h-64 bg-gray-200 rounded-xl" />
+                <div className="h-48 sm:h-64 bg-gray-200 rounded-xl" />
               </div>
             </div>
           </div>
@@ -68,11 +68,11 @@ export default function CartPage() {
     <>
       <Header />
       <div className="min-h-screen bg-gray-50 -mt-20">
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 py-8">
+        <div className="max-w-7xl mx-auto px-4 sm:px-6 py-4 sm:py-8">
           {/* Header */}
-          <div className="mb-8">
-            <h1 className="text-3xl font-bold text-gray-900">Shopping Cart</h1>
-            <p className="text-sm text-gray-500 mt-1">
+          <div className="mb-4 sm:mb-8">
+            <h1 className="text-2xl sm:text-3xl font-bold text-gray-900">Shopping Cart</h1>
+            <p className="text-xs sm:text-sm text-gray-500 mt-1">
               {itemCount} {itemCount === 1 ? 'Item' : 'Items'}
               {itemCount > 0 && ' • Wholesale orders with escrow protection'}
             </p>
