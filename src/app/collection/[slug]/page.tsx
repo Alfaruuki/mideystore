@@ -63,7 +63,7 @@ export default function CollectionPage() {
     return (
       <>
         <Header />
-        <div className="min-h-screen flex items-center justify-center pt-24">
+        <div className="min-h-screen flex items-center justify-center pt-12">
           <div className="text-center">
             <h1 className="text-2xl font-bold text-gray-800 mb-2">Collection Not Found</h1>
             <Link href="/" className="text-[#028014] hover:underline">Go Home</Link>
@@ -81,7 +81,7 @@ export default function CollectionPage() {
   return (
     <>
       <Header />
-      <div className="min-h-screen bg-gray-50 pt-24">
+      <div className="min-h-screen bg-gray-50 pt-12">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 py-6">
           {/* Breadcrumb */}
           <nav className="flex items-center gap-2 text-sm text-gray-500 mb-6">

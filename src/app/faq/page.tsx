@@ -119,9 +119,9 @@ export default function FaqPage() {
   return (
     <>
       <Header />
-      <main className="min-h-screen bg-white pt-24">
+      <main className="min-h-screen bg-white">
         {/* ─── 1. HERO SECTION ─────────────────────────────────────────────── */}
-        <section className="relative overflow-hidden bg-gradient-to-br from-[#028014] via-[#026b11] to-[#014a0c]">
+        <section className="-mt-12 relative overflow-hidden bg-gradient-to-br from-[#028014] via-[#026b11] to-[#014a0c]">
           <div className="absolute inset-0 bg-[url('/images/hero.png')] bg-cover bg-center opacity-20" />
           <div className="absolute inset-0 bg-gradient-to-t from-black/40 via-transparent to-transparent" />
           <div className="relative max-w-7xl mx-auto px-4 sm:px-6 py-24 sm:py-28 lg:py-32">

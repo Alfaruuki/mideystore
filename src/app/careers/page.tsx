@@ -102,9 +102,9 @@ export default function CareersPage() {
   return (
     <>
       <Header />
-      <main className="min-h-screen bg-white pt-24">
+      <main className="min-h-screen bg-white">
         {/* ─── HERO ────────────────────────────────────────────────────────── */}
-        <section className="relative overflow-hidden bg-gradient-to-br from-[#028014] via-[#026b11] to-[#014a0c] min-h-[60vh] flex items-center">
+        <section className="relative overflow-hidden bg-gradient-to-br from-[#028014] via-[#026b11] to-[#014a0c] min-h-[60vh] flex items-center -mt-12">
           <div className="absolute inset-0 bg-[url('/images/hero.png')] bg-cover bg-center opacity-15" />
           <div className="absolute inset-0 bg-gradient-to-r from-black/40 via-black/20 to-transparent" />
           <div className="relative max-w-7xl mx-auto px-4 sm:px-6 py-20 sm:py-28 w-full">
