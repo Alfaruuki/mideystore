@@ -42,7 +42,7 @@ const features = [
 const stats = [
   { value: '100+', label: 'Premium Products' },
   { value: '5+', label: 'Countries Served' },
-  { value: '10,000+', label: 'Orders Completed' },
+  { value: '1,000+', label: 'Orders Completed' },
   { value: '99%', label: 'Delivery Success Rate' }
 ];
 
