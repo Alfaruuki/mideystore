@@ -155,9 +155,9 @@ const Footer = () => {
         <div className="grid grid-cols-1 md:grid-cols-2 gap-6 text-sm text-white/60">
           <p>&copy; {currentYear} Mideyfoods. All rights reserved.</p>
           <div className="flex gap-6 md:justify-end">
-            <Link href="#" className="hover:text-white transition-colors">Privacy Policy</Link>
-            <Link href="#" className="hover:text-white transition-colors">Terms of Service</Link>
-            <Link href="#" className="hover:text-white transition-colors">Cookie Policy</Link>
+            <Link href="/privacy" className="hover:text-white transition-colors">Privacy Policy</Link>
+            <Link href="/terms" className="hover:text-white transition-colors">Terms of Service</Link>
+            <Link href="/cookies" className="hover:text-white transition-colors">Cookie Policy</Link>
           </div>
         </div>
       </div>
