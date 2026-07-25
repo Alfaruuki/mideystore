@@ -40,7 +40,7 @@ const features = [
 ];
 
 const stats = [
-  { value: '200+', label: 'Premium Products' },
+  { value: '100+', label: 'Premium Products' },
   { value: '5+', label: 'Countries Served' },
   { value: '10,000+', label: 'Orders Completed' },
   { value: '99%', label: 'Delivery Success Rate' }
@@ -132,7 +132,7 @@ export default function AboutPage() {
                       <Globe size={24} className="text-[#028014]" />
                     </div>
                     <div>
-                      <p className="text-2xl font-bold text-gray-900">200+</p>
+                      <p className="text-2xl font-bold text-gray-900">100+</p>
                       <p className="text-xs text-gray-500">Premium Products</p>
                     </div>
                   </div>
