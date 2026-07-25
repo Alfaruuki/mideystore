@@ -23,10 +23,10 @@ const Footer = () => {
             
             {/* Social links */}
             <div className="mt-6 flex gap-4">
-              <a href="https://facebook.com/mideyfoods" target="_blank" rel="noopener noreferrer" className="w-11 h-11 rounded-full bg-white/10 hover:bg-white/20 transition-colors flex items-center justify-center" aria-label="Facebook">
+              <a href="https://www.facebook.com/share/1D6bcGNGK4/" target="_blank" rel="noopener noreferrer" className="w-11 h-11 rounded-full bg-white/10 hover:bg-white/20 transition-colors flex items-center justify-center" aria-label="Facebook">
                 <img src="/facebook-color-svgrepo-com.svg" alt="Facebook" className="w-6 h-6" />
               </a>
-              <a href="https://instagram.com/mideyfoods" target="_blank" rel="noopener noreferrer" className="w-11 h-11 rounded-full bg-white/10 hover:bg-white/20 transition-colors flex items-center justify-center" aria-label="Instagram">
+              <a href="https://www.instagram.com/mideyfoodsltd" target="_blank" rel="noopener noreferrer" className="w-11 h-11 rounded-full bg-white/10 hover:bg-white/20 transition-colors flex items-center justify-center" aria-label="Instagram">
                 <img src="/instagram-1-svgrepo-com.svg" alt="Instagram" className="w-6 h-6" />
               </a>
               <a href="https://tiktok.com/@mideyfoods" target="_blank" rel="noopener noreferrer" className="w-11 h-11 rounded-full bg-white/10 hover:bg-white/20 transition-colors flex items-center justify-center" aria-label="TikTok">
