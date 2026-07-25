@@ -11,7 +11,7 @@ export default function TermsPage() {
       <Header />
       <main className="min-h-screen bg-white">
         {/* Hero */}
-        <section className="bg-gradient-to-br from-[#028014] to-[#014a0c] py-16 sm:py-20">
+        <section className="bg-gradient-to-br from-[#028014] to-[#014a0c] py-8 sm:py-12 -mt-12">
           <div className="max-w-4xl mx-auto px-4 sm:px-6 text-center">
             <span className="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-white/10 text-white text-xs font-semibold tracking-wide uppercase mb-4">
               <Scale size={14} />
