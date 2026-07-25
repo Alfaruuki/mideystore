@@ -81,12 +81,12 @@ const offices = [
 ];
 
 const emails = [
-  { label: 'General Enquiries', address: 'info@mideyfoods.com' },
-  { label: 'Sales', address: 'sales@mideyfoods.com' },
-  { label: 'Support', address: 'support@mideyfoods.com' },
-  { label: 'Partnerships', address: 'partnerships@mideyfoods.com' },
-  { label: 'Press', address: 'press@mideyfoods.com' },
-  { label: 'Careers', address: 'careers@mideyfoods.com' }
+  { label: 'General Enquiries', address: 'mideyfoods222@gmail.com' },
+  { label: 'Sales', address: 'mideyfoods222@gmail.com' },
+  { label: 'Support', address: 'mideyfoods222@gmail.com' },
+  { label: 'Partnerships', address: 'mideyfoods222@gmail.com' },
+  { label: 'Press', address: 'mideyfoods222@gmail.com' },
+  { label: 'Careers', address: 'mideyfoods222@gmail.com' }
 ];
 
 const phones = [
@@ -625,7 +625,7 @@ export default function ContactPage() {
                 <ArrowRight size={18} />
               </a>
               <a
-                href="mailto:partnerships@mideyfoods.com"
+                href="mailto:mideyfoods222@gmail.com"
                 className="inline-flex items-center gap-2 px-8 py-4 border-2 border-white/30 text-white rounded-xl font-semibold hover:bg-white/10 transition-colors"
               >
                 Become a Partner

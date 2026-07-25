@@ -506,7 +506,7 @@ export default function TrackOrderPage() {
                 Contact Support
               </Link>
               <a
-                href="mailto:logistics@mideyfoods.com"
+                href="mailto:mideyfoods222@gmail.com"
                 className="inline-flex items-center gap-2 px-8 py-4 border-2 border-gray-200 text-gray-700 rounded-xl font-semibold hover:bg-gray-50 transition-colors"
               >
                 <Mail size={18} />

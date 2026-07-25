@@ -72,7 +72,7 @@ const faqData: Record<string, { description: string; items: FaqItem[] }> = {
     description: 'General questions about Midey Foods.',
     items: [
       { q: 'What is Midey Foods?', a: 'Midey Foods is a trusted African food retailer. We personally source authentic African groceries, inspect them for quality, professionally package them, and deliver them directly to customers across the UK.' },
-      { q: 'How do I contact customer support?', a: 'You can reach us via email at info@mideyfoods.com, through our Contact Us page, or via WhatsApp. We aim to respond within 24 hours.' },
+      { q: 'How do I contact customer support?', a: 'You can reach us via email at mideyfoods222@gmail.com, through our Contact Us page, or via WhatsApp. We aim to respond within 24 hours.' },
       { q: 'Is my data secure?', a: 'Yes. We use industry-standard security measures to protect your personal information. Your data is never shared with third parties without your consent.' },
       { q: 'Do you offer wholesale or bulk orders?', a: 'Yes, we offer wholesale and bulk order options for businesses. Contact our team for a custom quote.' },
       { q: 'Where can I find product storage instructions?', a: 'Storage instructions are provided on each product page and on the packaging you receive.' }
@@ -270,7 +270,7 @@ export default function FaqPage() {
                 <ArrowRight size={18} />
               </Link>
               <a
-                href="mailto:info@mideyfoods.com"
+                href="mailto:mideyfoods222@gmail.com"
                 className="inline-flex items-center gap-2 px-8 py-4 border-2 border-gray-200 text-gray-700 rounded-xl font-semibold hover:bg-white hover:border-gray-300 transition-colors"
               >
                 <Mail size={18} />
