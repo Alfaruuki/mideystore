@@ -41,7 +41,7 @@ const features = [
 
 const stats = [
   { value: '200+', label: 'Premium Products' },
-  { value: '50+', label: 'Countries Served' },
+  { value: '5+', label: 'Countries Served' },
   { value: '10,000+', label: 'Orders Completed' },
   { value: '99%', label: 'Delivery Success Rate' }
 ];
