@@ -56,7 +56,7 @@ export default function AboutPage() {
         {/* ─── 1. HERO ──────────────────────────────────────────────────────── */}
         <section className="relative overflow-hidden bg-gradient-to-br from-[#028014] via-[#026b11] to-[#014a0c] min-h-[70vh] flex items-center">
           <div className="absolute inset-0">
-            <div className="absolute inset-0 bg-[url('/images/hero.png')] bg-cover bg-center opacity-15" />
+            <div className="absolute inset-0 bg-[url('/foodbasket.jpeg')] bg-cover bg-center opacity-15" />
             <div className="absolute inset-0 bg-gradient-to-r from-black/50 via-black/30 to-transparent" />
           </div>
           <div className="relative max-w-7xl mx-auto px-4 sm:px-6 py-20 sm:py-28 w-full">
@@ -121,8 +121,8 @@ export default function AboutPage() {
               <div className="relative">
                 <div className="rounded-2xl overflow-hidden shadow-xl">
                   <img
-                    src="/images/hero.png"
-                    alt="African agricultural products"
+                    src="/foodbasket.jpeg"
+                    alt="African food products"
                     className="w-full h-[400px] sm:h-[500px] object-cover"
                   />
                 </div>
@@ -158,7 +158,7 @@ export default function AboutPage() {
 
         {/* ─── 3. OUR MISSION ─────────────────────────────────────────────── */}
         <section className="py-20 sm:py-28 bg-gradient-to-br from-[#028014] to-[#014a0c] relative overflow-hidden">
-          <div className="absolute inset-0 bg-[url('/images/hero.png')] bg-cover bg-center opacity-10" />
+          <div className="absolute inset-0 bg-[url('/foodbasket.jpeg')] bg-cover bg-center opacity-10" />
           <div className="relative max-w-7xl mx-auto px-4 sm:px-6">
             <div className="grid lg:grid-cols-2 gap-12 lg:gap-20 items-center">
               {/* Left */}
@@ -316,7 +316,7 @@ export default function AboutPage() {
 
         {/* ─── 6. OUR VISION ──────────────────────────────────────────────── */}
         <section className="py-24 sm:py-32 bg-gradient-to-br from-[#028014] to-[#014a0c] relative overflow-hidden">
-          <div className="absolute inset-0 bg-[url('/images/hero.png')] bg-cover bg-center opacity-10" />
+          <div className="absolute inset-0 bg-[url('/foodbasket.jpeg')] bg-cover bg-center opacity-10" />
           <div className="relative max-w-4xl mx-auto px-4 sm:px-6 text-center">
             <span className="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-[#F44235]/20 text-[#F44235] text-xs font-semibold tracking-wide uppercase mb-4">
               Our Vision
