@@ -243,16 +243,32 @@ const Header = () => {
                 <>
                   <div className="fixed inset-0 z-20" onClick={() => setMenuOpen(false)} />
                   <div className="absolute top-full left-0 mt-2 w-56 bg-white rounded-lg shadow-lg border border-gray-200 z-30">
-                    <Link href="#" onClick={() => setMenuOpen(false)} className="flex items-center justify-between px-4 py-3 text-sm text-gray-700 hover:bg-[#028014] hover:text-white border-b border-gray-100">
+                    <Link href="/about" onClick={() => setMenuOpen(false)} className="flex items-center justify-between px-4 py-3 text-sm text-gray-700 hover:bg-[#028014] hover:text-white border-b border-gray-100">
                       About Us
                       <ChevronRight size={14} className="text-gray-400" />
                     </Link>
-                    <Link href="#" onClick={() => setMenuOpen(false)} className="flex items-center justify-between px-4 py-3 text-sm text-gray-700 hover:bg-[#028014] hover:text-white border-b border-gray-100">
+                    <Link href="/how-it-works" onClick={() => setMenuOpen(false)} className="flex items-center justify-between px-4 py-3 text-sm text-gray-700 hover:bg-[#028014] hover:text-white border-b border-gray-100">
                       How It Works
                       <ChevronRight size={14} className="text-gray-400" />
                     </Link>
-                    <Link href="/track-order" onClick={() => setMenuOpen(false)} className="flex items-center justify-between px-4 py-3 text-sm text-gray-700 hover:bg-[#028014] hover:text-white">
+                    <Link href="/blog" onClick={() => setMenuOpen(false)} className="flex items-center justify-between px-4 py-3 text-sm text-gray-700 hover:bg-[#028014] hover:text-white border-b border-gray-100">
+                      Blog
+                      <ChevronRight size={14} className="text-gray-400" />
+                    </Link>
+                    <Link href="/careers" onClick={() => setMenuOpen(false)} className="flex items-center justify-between px-4 py-3 text-sm text-gray-700 hover:bg-[#028014] hover:text-white border-b border-gray-100">
+                      Careers
+                      <ChevronRight size={14} className="text-gray-400" />
+                    </Link>
+                    <Link href="/contact" onClick={() => setMenuOpen(false)} className="flex items-center justify-between px-4 py-3 text-sm text-gray-700 hover:bg-[#028014] hover:text-white border-b border-gray-100">
+                      Contact Us
+                      <ChevronRight size={14} className="text-gray-400" />
+                    </Link>
+                    <Link href="/track-order" onClick={() => setMenuOpen(false)} className="flex items-center justify-between px-4 py-3 text-sm text-gray-700 hover:bg-[#028014] hover:text-white border-b border-gray-100">
                       Track Order
+                      <ChevronRight size={14} className="text-gray-400" />
+                    </Link>
+                    <Link href="/faq" onClick={() => setMenuOpen(false)} className="flex items-center justify-between px-4 py-3 text-sm text-gray-700 hover:bg-[#028014] hover:text-white">
+                      FAQs
                       <ChevronRight size={14} className="text-gray-400" />
                     </Link>
                   </div>
@@ -398,9 +414,13 @@ const Header = () => {
                   </>
                 )}
               </li>
-              <li><a href="#" className="text-white/90 hover:text-white">About Us</a></li>
-              <li><a href="#" className="text-white/90 hover:text-white">How It Works</a></li>
+              <li><a href="/about" className="text-white/90 hover:text-white">About Us</a></li>
+              <li><a href="/how-it-works" className="text-white/90 hover:text-white">How It Works</a></li>
+              <li><a href="/blog" className="text-white/90 hover:text-white">Blog</a></li>
+              <li><a href="/careers" className="text-white/90 hover:text-white">Careers</a></li>
+              <li><a href="/contact" className="text-white/90 hover:text-white">Contact Us</a></li>
               <li><a href="/track-order" className="text-white/90 hover:text-white">Track Order</a></li>
+              <li><a href="/faq" className="text-white/90 hover:text-white">FAQs</a></li>
             </ul>
           </nav>
         </div>

@@ -35,10 +35,10 @@ const Footer = () => {
             <h3 className="font-semibold text-lg mb-4">Quick Links</h3>
             <ul className="space-y-3 text-sm text-white/80">
               <li><Link href="/" className="hover:text-white transition-colors">Home</Link></li>
-              <li><Link href="#" className="hover:text-white transition-colors">Shop</Link></li>
-              <li><Link href="#" className="hover:text-white transition-colors">Categories</Link></li>
-              <li><Link href="#" className="hover:text-white transition-colors">Best Sellers</Link></li>
-              <li><Link href="#" className="hover:text-white transition-colors">New Arrivals</Link></li>
+              <li><Link href="/#products" className="hover:text-white transition-colors">Shop</Link></li>
+              <li><Link href="/collection/all" className="hover:text-white transition-colors">Categories</Link></li>
+              <li><Link href="/collection/best-sellers" className="hover:text-white transition-colors">Best Sellers</Link></li>
+              <li><Link href="/collection/new-arrivals" className="hover:text-white transition-colors">New Arrivals</Link></li>
             </ul>
           </div>
 
@@ -46,11 +46,9 @@ const Footer = () => {
           <div>
             <h3 className="font-semibold text-lg mb-4">Customer Service</h3>
             <ul className="space-y-3 text-sm text-white/80">
-              <li><Link href="#" className="hover:text-white transition-colors">Contact Us</Link></li>
+              <li><Link href="/contact" className="hover:text-white transition-colors">Contact Us</Link></li>
               <li><Link href="/track-order" className="hover:text-white transition-colors">Track Order</Link></li>
-              <li><Link href="#" className="hover:text-white transition-colors">Returns & Exchanges</Link></li>
-              <li><Link href="#" className="hover:text-white transition-colors">Shipping Info</Link></li>
-              <li><Link href="#" className="hover:text-white transition-colors">FAQs</Link></li>
+              <li><Link href="/faq" className="hover:text-white transition-colors">FAQs</Link></li>
             </ul>
           </div>
 
@@ -58,11 +56,10 @@ const Footer = () => {
           <div>
             <h3 className="font-semibold text-lg mb-4">Company</h3>
             <ul className="space-y-3 text-sm text-white/80">
-              <li><Link href="#" className="hover:text-white transition-colors">About Us</Link></li>
-              <li><Link href="#" className="hover:text-white transition-colors">How It Works</Link></li>
-              <li><Link href="#" className="hover:text-white transition-colors">Become a Seller</Link></li>
-              <li><Link href="#" className="hover:text-white transition-colors">Blog</Link></li>
-              <li><Link href="#" className="hover:text-white transition-colors">Careers</Link></li>
+              <li><Link href="/about" className="hover:text-white transition-colors">About Us</Link></li>
+              <li><Link href="/how-it-works" className="hover:text-white transition-colors">How It Works</Link></li>
+              <li><Link href="/blog" className="hover:text-white transition-colors">Blog</Link></li>
+              <li><Link href="/careers" className="hover:text-white transition-colors">Careers</Link></li>
             </ul>
           </div>
 
@@ -91,6 +88,55 @@ const Footer = () => {
                   <p>Rotterdam, Netherlands</p>
                 </div>
               </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      {/* Accepted Payment Methods */}
+      <div className="border-t border-white/10 py-8">
+        <div className="max-w-7xl mx-auto px-6 text-center">
+          <h3 className="font-semibold text-lg mb-5">ACCEPTED PAYMENT METHODS</h3>
+          <div className="flex justify-center items-center gap-4 flex-wrap">
+            {/* Visa */}
+            <div className="flex items-center bg-white rounded-lg px-3 py-2 shadow-sm">
+              <img src="/visa-svgrepo-com.svg" alt="Visa" className="h-8 w-auto" />
+            </div>
+            {/* Mastercard */}
+            <div className="flex items-center bg-white rounded-lg px-3 py-2 shadow-sm">
+              <img src="/mastercard-svgrepo-com.svg" alt="Mastercard" className="h-8 w-auto" />
+            </div>
+            {/* PayPal */}
+            <div className="flex items-center bg-white rounded-lg px-3 py-2 shadow-sm">
+              <img src="/paypal-3-svgrepo-com.svg" alt="PayPal" className="h-8 w-auto" />
+            </div>
+            {/* Ideal */}
+            <div className="flex items-center bg-white rounded-lg px-3 py-2 shadow-sm">
+              <img src="/ideal-logo-svgrepo-com.svg" alt="iDEAL" className="h-8 w-auto" />
+            </div>
+            {/* SEPA */}
+            <div className="flex items-center bg-white rounded-lg px-3 py-2 shadow-sm">
+              <img src="/sepa-svgrepo-com.svg" alt="SEPA" className="h-8 w-auto" />
+            </div>
+            {/* Apple Pay */}
+            <div className="flex items-center bg-white rounded-lg px-3 py-2 shadow-sm">
+              <img src="/apple-pay-svgrepo-com.svg" alt="Apple Pay" className="h-8 w-auto" />
+            </div>
+            {/* Google Pay */}
+            <div className="flex items-center bg-white rounded-lg px-3 py-2 shadow-sm">
+              <img src="/google-pay-svgrepo-com.svg" alt="Google Pay" className="h-8 w-auto" />
+            </div>
+            {/* Klarna */}
+            <div className="flex items-center bg-white rounded-lg px-3 py-2 shadow-sm">
+              <img src="/klarna-svgrepo-com.svg" alt="Klarna" className="h-8 w-auto" />
+            </div>
+            {/* Alipay */}
+            <div className="flex items-center bg-white rounded-lg px-3 py-2 shadow-sm">
+              <img src="/alipay-svgrepo-com.svg" alt="Alipay" className="h-8 w-auto" />
+            </div>
+            {/* MB (Multibanco) */}
+            <div className="flex items-center bg-white rounded-lg px-3 py-2 shadow-sm">
+              <img src="/mb-multibanco-svgrepo-com.svg" alt="Multibanco" className="h-8 w-auto" />
             </div>
           </div>
         </div>

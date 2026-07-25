@@ -16,9 +16,10 @@ export default function ProductCard({ product }: ProductCardProps) {
 
   const handleLike = () => {
     setLiked(!liked);
-    if (!liked) {
-      addToCart(product, quantity);
-    }
+  };
+
+  const handleAddToCart = () => {
+    addToCart(product, quantity);
   };
 
   const renderStars = (rating: number) => {
@@ -108,6 +109,29 @@ export default function ProductCard({ product }: ProductCardProps) {
             </button>
           </div>
 
+          <button
+            onClick={handleAddToCart}
+            className="flex items-center justify-center bg-[#028014] text-white rounded-md px-2 sm:px-3 py-1 text-xs sm:text-sm font-medium hover:bg-[#026b11] transition-colors"
+            aria-label="Add to cart"
+          >
+            <svg
+              xmlns="http://www.w3.org/2000/svg"
+              width="16"
+              height="16"
+              viewBox="0 0 24 24"
+              fill="none"
+              stroke="currentColor"
+              strokeWidth="2"
+              strokeLinecap="round"
+              strokeLinejoin="round"
+              className="sm:mr-1"
+            >
+              <circle cx="9" cy="21" r="1" />
+              <circle cx="20" cy="21" r="1" />
+              <path d="M1 1h4l2.68 13.39a2 2 0 0 0 2 1.61h9.72a2 2 0 0 0 2-1.61L23 6H6" />
+            </svg>
+            <span className="hidden sm:inline">Add</span>
+          </button>
         </div>
       </div>
     </div>

@@ -2,14 +2,19 @@
 
 import { useState } from "react";
 import Link from "next/link";
+import { Eye, ShoppingCart } from 'lucide-react';
 import HeroCarousel from "../components/HeroCarousel";
 import ProductCard from "../components/ProductCard";
 import Footer from "../components/Footer";
 import { products } from "../data/products";
+import { useCart } from '@/context/CartContext';
 
 export default function Home() {
+  const { addToCart } = useCart();
   const [activeCategory, setActiveCategory] = useState("Grains & Flours");
+  const [showAllMobile, setShowAllMobile] = useState(false);
   const [showAllHandpicked, setShowAllHandpicked] = useState(false);
+  const [activeOverlayId, setActiveOverlayId] = useState<string | null>(null);
 
   const categories = [
     "Grains & Flours",
@@ -41,7 +46,7 @@ export default function Home() {
     <main>
       <HeroCarousel />
 
-      <section className="max-w-7xl mx-auto px-6 py-12">
+      <section id="products" className="max-w-7xl mx-auto px-6 py-12">
         <div className="flex items-center justify-between bg-[#028014] text-white px-6 py-4 rounded-lg -mx-6">
           <h3 className="text-2xl font-bold text-white">Products</h3>
           <a href="/collection/all" className="inline-flex items-center rounded-full bg-[#F44235] px-5 py-2 text-sm font-semibold text-white hover:bg-[#E53935] transition-colors">See all</a>
@@ -65,8 +70,10 @@ export default function Home() {
 
         <div className="mt-8 grid grid-cols-2 sm:grid-cols-2 md:grid-cols-3 gap-3 sm:gap-6">
           {filteredProducts.length > 0 ? (
-            filteredProducts.slice(0, 3).map((p) => (
-              <ProductCard key={p.id} product={p} />
+            filteredProducts.slice(0, showAllMobile ? filteredProducts.length : 3).map((p, i) => (
+              <div key={p.id} className={i >= 2 && !showAllMobile ? 'hidden sm:block' : ''}>
+                <ProductCard product={p} />
+              </div>
             ))
           ) : (
             <div className="col-span-full text-center py-12 text-gray-400">
@@ -75,6 +82,16 @@ export default function Home() {
             </div>
           )}
         </div>
+        {filteredProducts.length > (showAllMobile ? 0 : 3) && (
+          <div className="mt-4 text-center">
+            <button
+              onClick={() => setShowAllMobile(!showAllMobile)}
+              className="inline-flex items-center gap-1 px-4 py-2 rounded-lg border border-[#028014] text-[#028014] font-semibold text-sm hover:bg-[#028014] hover:text-white transition-colors"
+            >
+              {showAllMobile ? 'Show less' : `+${filteredProducts.length - 3} more`}
+            </button>
+          </div>
+        )}
       </section>
 
       <section className="max-w-7xl mx-auto px-6 py-12 bg-gray-50">
@@ -88,16 +105,46 @@ export default function Home() {
               <h4 className="font-semibold text-lg mb-4 text-[#028014]">{section.title}</h4>
               <div className="grid grid-cols-3 gap-3">
                 {products.slice(0, 6).map((product) => (
-                  <Link key={product.id} href={`/products/${product.id}`} className="flex flex-col items-center text-center group">
-                    <div className="w-full aspect-square bg-gray-100 rounded-md overflow-hidden mb-1.5">
+                  <div key={product.id} className="flex flex-col items-center text-center group">
+                    <div
+                      className="relative w-full aspect-square bg-gray-100 rounded-md overflow-hidden mb-1.5"
+                      onClick={() => setActiveOverlayId(activeOverlayId === product.id ? null : product.id)}
+                    >
                       {product.image ? (
                         <img src={product.image} alt={product.name} className="w-full h-full object-contain p-2 group-hover:scale-110 transition-transform duration-300" />
                       ) : (
                         <div className="w-full h-full flex items-center justify-center text-gray-400 text-xs">🍽️</div>
                       )}
+                      {/* Hover/tap overlay */}
+                      <div className={`absolute inset-0 bg-black/40 flex items-center justify-center gap-3 transition-opacity duration-200 ${
+                        activeOverlayId === product.id
+                          ? 'opacity-100'
+                          : 'opacity-0 group-hover:opacity-100'
+                      }`}>
+                        <Link
+                          href={`/products/${product.id}`}
+                          onClick={() => setActiveOverlayId(null)}
+                          className="w-9 h-9 rounded-full bg-white flex items-center justify-center hover:bg-[#028014] hover:text-white transition-colors shadow-md"
+                          aria-label="Preview product"
+                        >
+                          <Eye size={16} />
+                        </Link>
+                        <button
+                          onClick={(e) => { e.preventDefault(); addToCart(product, 1); setActiveOverlayId(null); }}
+                          className="w-9 h-9 rounded-full bg-white flex items-center justify-center hover:bg-[#028014] hover:text-white transition-colors shadow-md"
+                          aria-label="Add to cart"
+                        >
+                          <ShoppingCart size={16} />
+                        </button>
+                      </div>
                     </div>
-                    <span className="text-xs font-medium text-gray-700 leading-tight group-hover:text-[#028014] transition-colors">{product.name}</span>
-                  </Link>
+                    <button
+                      onClick={() => setActiveOverlayId(activeOverlayId === product.id ? null : product.id)}
+                      className="text-xs font-medium text-gray-700 leading-tight group-hover:text-[#028014] transition-colors hover:underline sm:cursor-pointer"
+                    >
+                      {product.name}
+                    </button>
+                  </div>
                 ))}
               </div>
               <a href={`/collection/${section.slug}`} className="mt-4 flex items-center justify-center gap-1 text-sm font-semibold text-[#F44235] hover:text-[#E53935] transition-colors">
@@ -123,9 +170,11 @@ export default function Home() {
           </div>
         </div>
 
-        <div className="mt-10 grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-6">
-          {products.slice(0, showAllHandpicked ? products.length : 4).map((product) => (
-            <ProductCard key={product.id} product={product} />
+        <div className="mt-10 grid grid-cols-2 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-6">
+          {products.slice(0, showAllHandpicked ? products.length : 4).map((product, i) => (
+            <div key={product.id} className={i >= 2 && !showAllHandpicked ? 'hidden sm:block' : ''}>
+              <ProductCard product={product} />
+            </div>
           ))}
         </div>
         <div className="mt-8 text-center">
@@ -158,14 +207,14 @@ export default function Home() {
             <p className="text-sm font-semibold uppercase text-[#e6f4ea]">Track your order</p>
           </div>
           <div className="mt-8">
-            <h2 className="text-3xl font-bold text-gray-900">Have an order ID? See exactly where your shipment is.</h2>
-            <p className="mt-4 text-gray-600">Visit our tracking page and enter your order ID to get real-time delivery updates, shipment progress, and estimated arrival.</p>
-            <div className="mt-6 flex flex-wrap gap-3">
-              <a href="/track-order" className="inline-flex items-center justify-center rounded-full bg-[#028014] px-6 py-3 text-sm font-semibold text-white hover:bg-[#028014] transition-colors">
-                Track my order
+            <h2 className="text-xl md:text-3xl font-bold text-gray-900">Have an order ID? See exactly where your shipment is.</h2>
+            <p className="mt-4 text-sm md:text-base text-gray-600 hidden sm:block">Visit our tracking page and enter your order ID to get real-time delivery updates, shipment progress, and estimated arrival.</p>
+            <div className="mt-6 flex flex-nowrap gap-2">
+              <a href="/track-order" className="inline-flex items-center justify-center rounded-full bg-[#028014] px-4 py-2.5 text-xs sm:text-sm font-semibold text-white hover:bg-[#028014] transition-colors flex-1">
+                Track order
               </a>
-              <a href="/support" className="inline-flex items-center justify-center rounded-full border border-gray-300 bg-white px-6 py-3 text-sm font-semibold text-gray-700 hover:bg-gray-50 transition-colors">
-                Need order help?
+              <a href="/support" className="inline-flex items-center justify-center rounded-full border border-gray-300 bg-white px-4 py-2.5 text-xs sm:text-sm font-semibold text-gray-700 hover:bg-gray-50 transition-colors flex-1">
+                Need other help?
               </a>
             </div>
           </div>
