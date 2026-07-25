@@ -40,7 +40,7 @@ export default function ProductCard({ product }: ProductCardProps) {
       <Link href={`/products/${product.id}`}>
         <div className="relative h-32 sm:h-48 w-full bg-gray-100 overflow-hidden">
           {product.image ? (
-            <img src={product.image} alt={product.name} className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-300" />
+            <img src={product.image} alt={product.name} className="w-full h-full object-contain p-2 bg-white group-hover:scale-105 transition-transform duration-300" />
           ) : (
             <div className="absolute inset-0 flex items-center justify-center text-gray-400">
               <span className="text-xs">No image</span>
