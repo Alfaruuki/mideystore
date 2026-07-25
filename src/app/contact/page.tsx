@@ -58,25 +58,11 @@ const whoWeServe = [
 
 const offices = [
   {
-    name: 'United States Headquarters',
-    address: '123 Trade Center Boulevard, Suite 400',
-    city: 'Houston, TX 77002',
-    country: 'United States',
-    map: 'https://maps.google.com/?q=Houston+TX'
-  },
-  {
-    name: 'Nigeria Headquarters',
-    address: '42 Awolowo Road, Ikoyi',
-    city: 'Lagos',
-    country: 'Nigeria',
-    map: 'https://maps.google.com/?q=Ikoyi+Lagos+Nigeria'
-  },
-  {
-    name: 'Regional Office',
-    address: 'Moi Avenue, Upper Hill',
-    city: 'Nairobi',
-    country: 'Kenya',
-    map: 'https://maps.google.com/?q=Upper+Hill+Nairobi+Kenya'
+    name: 'Main Office',
+    address: 'Rotterdam',
+    city: 'Rotterdam',
+    country: 'Netherlands',
+    map: 'https://maps.google.com/?q=Rotterdam+Netherlands'
   }
 ];
 
