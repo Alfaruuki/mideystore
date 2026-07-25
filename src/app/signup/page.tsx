@@ -61,7 +61,7 @@ export default function SignupPage() {
             {/* Left: Hero Image */}
             <div className="hidden lg:block relative rounded-2xl overflow-hidden bg-gradient-to-br from-[#028014] to-[#04a31a]">
               <img
-                src="/images/hero.png"
+                src="/foodbasket.jpeg"
                 alt="African agriculture and trade"
                 className="absolute inset-0 w-full h-full object-cover opacity-40"
               />
