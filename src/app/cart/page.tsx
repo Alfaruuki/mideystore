@@ -1,6 +1,6 @@
 'use client';
 
-import { useState } from 'react';
+import { useState, useEffect } from 'react';
 import Link from 'next/link';
 import { ShoppingCart, Minus, Plus, Trash2, ShieldCheck, Heart, ChevronRight, ArrowLeft } from 'lucide-react';
 import { useCart } from '@/context/CartContext';
@@ -12,7 +12,40 @@ export default function CartPage() {
   const [couponCode, setCouponCode] = useState('');
   const [couponApplied, setCouponApplied] = useState(false);
   const [deliveryMethod, setDeliveryMethod] = useState<'pickup' | 'netherlands' | 'outside-nl'>('pickup');
-  const [address, setAddress] = useState({ street: '', city: '', postcode: '', country: '' });
+  const [address, setAddress] = useState({ street: '', city: '', postcode: '', country: '', email: '', phone: '' });
+
+  useEffect(() => {
+    // Pre-fill from localStorage if user is logged in
+    try {
+      const stored = window.localStorage.getItem('mideyUser');
+      if (stored) {
+        const user = JSON.parse(stored);
+        if (user.email) setAddress(prev => ({ ...prev, email: user.email }));
+        if (user.phone) setAddress(prev => ({ ...prev, phone: user.phone }));
+      }
+    } catch {}
+  }, []);
+
+  const countries = [
+    { value: 'Netherlands', label: 'Netherlands' },
+    { value: 'Nigeria', label: 'Nigeria' },
+    { value: 'United Kingdom', label: 'United Kingdom' },
+    { value: 'Germany', label: 'Germany' },
+    { value: 'France', label: 'France' },
+    { value: 'Belgium', label: 'Belgium' },
+    { value: 'Spain', label: 'Spain' },
+    { value: 'Italy', label: 'Italy' },
+    { value: 'Portugal', label: 'Portugal' },
+    { value: 'Switzerland', label: 'Switzerland' },
+    { value: 'Austria', label: 'Austria' },
+    { value: 'Sweden', label: 'Sweden' },
+    { value: 'Denmark', label: 'Denmark' },
+    { value: 'Norway', label: 'Norway' },
+    { value: 'Ireland', label: 'Ireland' },
+    { value: 'Poland', label: 'Poland' },
+    { value: 'Greece', label: 'Greece' },
+    { value: 'Other', label: 'Other' },
+  ];
 
   const getDeliveryFee = () => {
     switch (deliveryMethod) {
@@ -282,11 +315,32 @@ export default function CartPage() {
                             />
                           </div>
                           <div>
-                            <input
-                              type="text"
-                              placeholder={deliveryMethod === 'netherlands' ? 'Netherlands' : 'Country'}
+                            <select
                               value={deliveryMethod === 'netherlands' ? 'Netherlands' : address.country || ''}
                               onChange={e => setAddress(prev => ({ ...prev, country: e.target.value }))}
+                              className="w-full px-3 py-2.5 text-xs border border-gray-200 rounded-lg bg-gray-50 focus:outline-none focus:border-[#028014] text-gray-700"
+                            >
+                              <option value="">Select a country</option>
+                              {countries.map(c => (
+                                <option key={c.value} value={c.value}>{c.label}</option>
+                              ))}
+                            </select>
+                          </div>
+                          <div>
+                            <input
+                              type="email"
+                              placeholder="Email address"
+                              value={address.email}
+                              onChange={e => setAddress(prev => ({ ...prev, email: e.target.value }))}
+                              className="w-full px-3 py-2 text-xs border border-gray-200 rounded-lg bg-gray-50 focus:outline-none focus:border-[#028014]"
+                            />
+                          </div>
+                          <div>
+                            <input
+                              type="tel"
+                              placeholder="Phone number"
+                              value={address.phone}
+                              onChange={e => setAddress(prev => ({ ...prev, phone: e.target.value }))}
                               className="w-full px-3 py-2 text-xs border border-gray-200 rounded-lg bg-gray-50 focus:outline-none focus:border-[#028014]"
                             />
                           </div>
