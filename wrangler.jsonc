@@ -1,0 +1,31 @@
+{
+  "$schema": "node_modules/wrangler/config-schema.json",
+  "main": ".open-next/worker.js",
+  "name": "mideyfood",
+  "compatibility_date": "2026-09-11",
+  // `nodejs_compat` is required for the pg driver (net/tls/crypto) to work.
+  "compatibility_flags": ["nodejs_compat", "global_fetch_strictly_public"],
+  "assets": {
+    "directory": ".open-next/assets",
+    "binding": "ASSETS"
+  },
+  "observability": {
+    "enabled": true
+  },
+  "vars": {
+    // Build-time/runtime value used to build the verification link. Change this to your
+    // real production URL (custom domain or https://<worker>.<subdomain>.workers.dev).
+    "NEXT_PUBLIC_APP_URL": "https://mideyfood.workers.dev"
+  }
+  // HYPERDRIVE (recommended). Create it once, then uncomment this block and paste the id:
+  //   npx wrangler hyperdrive create mideyfood-db \
+  //     --connection-string="postgresql://USER:PASSWORD@zephyr.proxy.rlwy.net:48847/railway" \
+  //     --sslmode=require
+  // Until then the app falls back to the DATABASE_URL secret (direct TCP from the Worker).
+  // ,"hyperdrive": [
+  //   {
+  //     "binding": "HYPERDRIVE",
+  //     "id": "<your-hyperdrive-id>"
+  //   }
+  // ]
+}
