@@ -1,9 +1,10 @@
 import { NextResponse } from 'next/server';
 import jwt from 'jsonwebtoken';
-import pool from '@/lib/db';
+import { getPool } from '@/lib/db';
 
 export async function GET(request: Request) {
   try {
+    const pool = getPool();
     const authHeader = request.headers.get('authorization');
     if (!authHeader || !authHeader.startsWith('Bearer ')) {
       return NextResponse.json(

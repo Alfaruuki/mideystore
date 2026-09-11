@@ -2,11 +2,12 @@ import { NextResponse } from 'next/server';
 import bcrypt from 'bcryptjs';
 import jwt from 'jsonwebtoken';
 import crypto from 'crypto';
-import pool from '@/lib/db';
+import { getPool } from '@/lib/db';
 import { sendVerificationEmail } from '@/lib/email';
 
 export async function POST(request: Request) {
   try {
+    const pool = getPool();
     const { name, email, phone, password } = await request.json();
 
     // Validation

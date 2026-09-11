@@ -1,53 +1,44 @@
+import { cache } from 'react';
 import { Pool } from 'pg';
 
-const pool = new Pool({
-  connectionString: process.env.DATABASE_URL,
-  ssl: { rejectUnauthorized: false },
-});
+/**
+ * Cloudflare Workers (and similar serverless runtimes) cannot create TCP sockets or
+ * connection pools in global scope and share them across requests:
+ * https://developers.cloudflare.com/workers/runtime-apis/tcp-sockets/#considerations
+ *
+ * The pool is therefore created per request, and `maxUses: 1` stops a connection from
+ * being reused by a later request: https://opennext.js.org/cloudflare/howtos/db
+ *
+ * Schema creation is intentionally NOT done here anymore - it lives in
+ * `scripts/migrate.mjs` (npm run db:migrate) so no DDL runs on request or cold start.
+ *
+ * NOTE: when this app is deployed behind Cloudflare Hyperdrive, the connection string
+ * comes from the HYPERDRIVE binding rather than DATABASE_URL. That requires the
+ * `@opennextjs/cloudflare` adapter, e.g.:
+ *
+ *   import { getCloudflareContext } from '@opennextjs/cloudflare';
+ *   const { env } = getCloudflareContext();
+ *   connectionString = env.HYPERDRIVE?.connectionString ?? process.env.DATABASE_URL;
+ */
+export const getPool = cache(() => {
+  const connectionString = process.env.DATABASE_URL;
 
-// Create tables if they don't exist
-const initDb = async () => {
-  try {
-    // Add verified column if it doesn't exist
-    await pool.query(`
-      DO $$ 
-      BEGIN 
-        IF NOT EXISTS (SELECT 1 FROM information_schema.columns WHERE table_name = 'users' AND column_name = 'verified') THEN
-          ALTER TABLE users ADD COLUMN verified BOOLEAN DEFAULT false;
-        END IF;
-      END $$;
-    `);
-
-    // Create verification_tokens table
-    await pool.query(`
-      CREATE TABLE IF NOT EXISTS verification_tokens (
-        id SERIAL PRIMARY KEY,
-        email VARCHAR(255) NOT NULL,
-        token VARCHAR(255) UNIQUE NOT NULL,
-        expires_at TIMESTAMP NOT NULL,
-        created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP
-      );
-    `);
-
-    // Create users table if it doesn't exist
-    await pool.query(`
-      CREATE TABLE IF NOT EXISTS users (
-        id SERIAL PRIMARY KEY,
-        name VARCHAR(255) NOT NULL,
-        email VARCHAR(255) UNIQUE NOT NULL,
-        phone VARCHAR(50),
-        password VARCHAR(255) NOT NULL,
-        verified BOOLEAN DEFAULT false,
-        created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP
-      );
-    `);
-
-    console.log('Database initialized: all tables ready');
-  } catch (error) {
-    console.error('Database initialization error:', error);
+  if (!connectionString) {
+    throw new Error('Database connection string is not configured');
   }
-};
 
-initDb();
+  // pg detects the Cloudflare runtime the same way (see pg/lib/stream.js).
+  const isWorkersRuntime =
+    typeof navigator === 'object' &&
+    navigator !== null &&
+    (navigator as { userAgent?: string }).userAgent === 'Cloudflare-Workers';
 
-export default pool;
+  return new Pool({
+    connectionString,
+    maxUses: 1,
+    // Railway presents a certificate that is not in Node's trust store, so TLS is
+    // negotiated without CA verification (needed on Vercel/Node). Workers verify
+    // certificates themselves and ignore this option, so it is omitted there.
+    ...(isWorkersRuntime ? {} : { ssl: { rejectUnauthorized: false } }),
+  });
+});

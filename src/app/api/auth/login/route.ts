@@ -1,10 +1,11 @@
 import { NextResponse } from 'next/server';
 import bcrypt from 'bcryptjs';
 import jwt from 'jsonwebtoken';
-import pool from '@/lib/db';
+import { getPool } from '@/lib/db';
 
 export async function POST(request: Request) {
   try {
+    const pool = getPool();
     const { email, password } = await request.json();
 
     if (!email || !password) {
@@ -14,7 +15,7 @@ export async function POST(request: Request) {
       );
     }
 
-    // Find user
+    // Find user (keep `verified` in the select list: the guard below reads it)
     const result = await pool.query(
       'SELECT id, name, email, phone, password, verified FROM users WHERE email = $1',
       [email]

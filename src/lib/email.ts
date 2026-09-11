@@ -1,16 +1,26 @@
 import nodemailer from 'nodemailer';
 
-const transporter = nodemailer.createTransport({
-  service: 'gmail',
-  auth: {
-    user: process.env.GMAIL_USER,
-    pass: process.env.GMAIL_APP_PASSWORD,
-  },
-});
+function getTransporter() {
+  const user = process.env.GMAIL_USER;
+  const pass = process.env.GMAIL_APP_PASSWORD;
+
+  if (!user || !pass) {
+    throw new Error('GMAIL_USER and GMAIL_APP_PASSWORD must be configured');
+  }
+
+  // Created per send on purpose: Workers cannot create TCP sockets in global scope
+  // and share them across requests.
+  return nodemailer.createTransport({
+    service: 'gmail',
+    auth: { user, pass },
+  });
+}
 
 export async function sendVerificationEmail(to: string, token: string) {
   const baseUrl = process.env.NEXT_PUBLIC_APP_URL || 'http://localhost:3000';
   const verifyUrl = `${baseUrl}/api/auth/verify?token=${token}`;
+
+  const transporter = getTransporter();
 
   const mailOptions = {
     from: `"Midey Foods" <${process.env.GMAIL_USER}>`,
