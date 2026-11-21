@@ -17,18 +17,30 @@ interface CartContextType {
 const CartContext = createContext<CartContextType | undefined>(undefined);
 
 export function CartProvider({ children }: { children: ReactNode }) {
-  const [cart, setCart] = useState<CartItem[]>(() => {
-    if (typeof window === 'undefined') return [];
-    try {
-      const savedCart = window.localStorage.getItem('mideyCart');
-      return savedCart ? JSON.parse(savedCart) : [];
-    } catch {
-      return [];
-    }
-  });
-  const [cartLoaded] = useState(true);
+  const [cart, setCart] = useState<CartItem[]>([]);
+  const [cartLoaded, setCartLoaded] = useState(false);
 
-  // Save cart to localStorage whenever it changes
+  // Load browser-only state after hydration so server and first client render match.
+  React.useEffect(() => {
+    let savedCart: CartItem[] = [];
+    try {
+      const stored = window.localStorage.getItem('mideyCart');
+      if (stored) {
+        savedCart = JSON.parse(stored);
+      }
+    } catch {
+      savedCart = [];
+    }
+
+    const timer = window.setTimeout(() => {
+      setCart(savedCart);
+      setCartLoaded(true);
+    }, 0);
+
+    return () => window.clearTimeout(timer);
+  }, []);
+
+  // Save cart to localStorage only after the stored cart has been loaded.
   React.useEffect(() => {
     if (cartLoaded) {
       window.localStorage.setItem('mideyCart', JSON.stringify(cart));

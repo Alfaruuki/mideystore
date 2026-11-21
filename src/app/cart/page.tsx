@@ -13,20 +13,28 @@ export default function CartPage() {
   const [couponApplied, setCouponApplied] = useState(false);
   const [deliveryMethod, setDeliveryMethod] = useState<'pickup' | 'netherlands' | 'outside-nl'>('pickup');
   const [address, setAddress] = useState(() => {
-    const base = { street: '', city: '', postcode: '', country: 'Netherlands', email: '', phone: '' };
+    return { street: '', city: '', postcode: '', country: 'Netherlands', email: '', phone: '' };
+  });
+
+  useEffect(() => {
     try {
       const stored = window.localStorage.getItem('mideyUser');
-      if (!stored) return base;
+      if (!stored) return;
+
       const user = JSON.parse(stored);
-      return {
-        ...base,
-        email: typeof user.email === 'string' ? user.email : '',
-        phone: typeof user.phone === 'string' ? user.phone : '',
-      };
+      const timer = window.setTimeout(() => {
+        setAddress((base) => ({
+          ...base,
+          email: typeof user.email === 'string' ? user.email : '',
+          phone: typeof user.phone === 'string' ? user.phone : '',
+        }));
+      }, 0);
+
+      return () => window.clearTimeout(timer);
     } catch {
-      return base;
+      // Ignore malformed stored user data.
     }
-  });
+  }, []);
 
   const countries = [
     { value: 'Netherlands', label: 'Netherlands' },

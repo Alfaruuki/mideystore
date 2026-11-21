@@ -15,10 +15,7 @@ const currencyOptions = [
 ];
 
 const Header = () => {
-  const [selectedCurrency, setSelectedCurrency] = useState(() => {
-    if (typeof window === 'undefined') return 'EUR';
-    return window.localStorage.getItem('selectedCurrency') || 'EUR';
-  });
+  const [selectedCurrency, setSelectedCurrency] = useState('EUR');
   const [currencyMenuOpen, setCurrencyMenuOpen] = useState(false);
   const [menuOpen, setMenuOpen] = useState(false);
   const [allProductsOpen, setAllProductsOpen] = useState(false);
@@ -48,6 +45,17 @@ const Header = () => {
         })
         .catch(() => {});
     }
+  }, []);
+
+  useEffect(() => {
+    const savedCurrency = window.localStorage.getItem('selectedCurrency');
+    if (!savedCurrency) return;
+
+    const timer = window.setTimeout(() => {
+      setSelectedCurrency(savedCurrency);
+    }, 0);
+
+    return () => window.clearTimeout(timer);
   }, []);
 
   const handleLogout = () => {
