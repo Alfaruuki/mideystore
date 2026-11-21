@@ -343,7 +343,7 @@ export default function ProductDetailPage() {
                       </button>
                     ))}
                   </div>
-                  <select value={reviewSort} onChange={e => setReviewSort(e.target.value as any)} className="ml-auto px-3 py-1.5 text-xs border border-gray-200 rounded-lg bg-white text-gray-600">
+                  <select value={reviewSort} onChange={e => setReviewSort(e.target.value as 'latest' | 'oldest' | 'highest' | 'lowest' | 'helpful')} className="ml-auto px-3 py-1.5 text-xs border border-gray-200 rounded-lg bg-white text-gray-600">
                     <option value="latest">Latest</option>
                     <option value="oldest">Oldest</option>
                     <option value="highest">Highest Rating</option>

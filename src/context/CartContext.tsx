@@ -1,6 +1,6 @@
 'use client';
 
-import React, { createContext, useContext, useState, useEffect, ReactNode } from 'react';
+import React, { createContext, useContext, useState, ReactNode } from 'react';
 import { CartItem, Product } from '@/types/product';
 
 interface CartContextType {
@@ -17,24 +17,19 @@ interface CartContextType {
 const CartContext = createContext<CartContextType | undefined>(undefined);
 
 export function CartProvider({ children }: { children: ReactNode }) {
-  const [cart, setCart] = useState<CartItem[]>([]);
-  const [cartLoaded, setCartLoaded] = useState(false);
-
-  // Load cart from localStorage on mount
-  useEffect(() => {
+  const [cart, setCart] = useState<CartItem[]>(() => {
+    if (typeof window === 'undefined') return [];
     try {
       const savedCart = window.localStorage.getItem('mideyCart');
-      if (savedCart) {
-        setCart(JSON.parse(savedCart));
-      }
+      return savedCart ? JSON.parse(savedCart) : [];
     } catch {
-      // ignore parse errors
+      return [];
     }
-    setCartLoaded(true);
-  }, []);
+  });
+  const [cartLoaded] = useState(true);
 
   // Save cart to localStorage whenever it changes
-  useEffect(() => {
+  React.useEffect(() => {
     if (cartLoaded) {
       window.localStorage.setItem('mideyCart', JSON.stringify(cart));
     }

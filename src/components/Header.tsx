@@ -15,7 +15,10 @@ const currencyOptions = [
 ];
 
 const Header = () => {
-  const [selectedCurrency, setSelectedCurrency] = useState('EUR');
+  const [selectedCurrency, setSelectedCurrency] = useState(() => {
+    if (typeof window === 'undefined') return 'EUR';
+    return window.localStorage.getItem('selectedCurrency') || 'EUR';
+  });
   const [currencyMenuOpen, setCurrencyMenuOpen] = useState(false);
   const [menuOpen, setMenuOpen] = useState(false);
   const [allProductsOpen, setAllProductsOpen] = useState(false);
@@ -27,14 +30,10 @@ const Header = () => {
   const searchRef = useRef<HTMLDivElement>(null);
   const mobileSearchRef = useRef<HTMLDivElement>(null);
   const accountRef = useRef<HTMLDivElement>(null);
-  const { cart } = useCart && useCart();
+  const { cart } = useCart();
   const itemCount = Array.isArray(cart) ? cart.reduce((s, i) => s + (i.cartQuantity || 0), 0) : 0;
 
   useEffect(() => {
-    const storedCurrency = window.localStorage.getItem('selectedCurrency');
-    if (storedCurrency) {
-      setSelectedCurrency(storedCurrency);
-    }
     // Fetch user from API using stored token
     const token = window.localStorage.getItem('mideyToken');
     if (token) {

@@ -13,7 +13,6 @@ export default function Home() {
   const { addToCart } = useCart();
   const [activeCategory, setActiveCategory] = useState("Grains & Flours");
   const [showAllMobile, setShowAllMobile] = useState(false);
-  const [showAllHandpicked, setShowAllHandpicked] = useState(false);
   const [activeOverlayId, setActiveOverlayId] = useState<string | null>(null);
 
   const categories = [
@@ -49,7 +48,7 @@ export default function Home() {
       <section id="products" className="max-w-7xl mx-auto px-6 py-12">
         <div className="flex items-center justify-between bg-[#028014] text-white px-6 py-4 rounded-lg -mx-6">
           <h3 className="text-2xl font-bold text-white">Products</h3>
-          <a href="/collection/all" className="inline-flex items-center rounded-full bg-[#F44235] px-5 py-2 text-sm font-semibold text-white hover:bg-[#E53935] transition-colors">See all</a>
+          <Link href="/collection/all" className="inline-flex items-center rounded-full bg-[#F44235] px-5 py-2 text-sm font-semibold text-white hover:bg-[#E53935] transition-colors">See all</Link>
         </div>
 
         <div className="mt-6 flex gap-3 overflow-x-auto pb-2 flex-nowrap md:flex-wrap">
@@ -157,53 +156,8 @@ export default function Home() {
       </section>
 
       <section className="max-w-7xl mx-auto px-6 py-12">
-        <div className="bg-[#028014] text-white px-6 py-6 rounded-lg -mx-6">
-          <div className="flex flex-col gap-3 md:flex-row md:items-end md:justify-between">
-            <div>
-              <p className="text-sm font-semibold uppercase text-[#FFEB3B]">Handpicked for you</p>
-              <h2 className="mt-2 text-3xl md:text-4xl font-bold text-white">Explore Your Interests & Discover More</h2>
-              <p className="mt-3 max-w-2xl text-white/80">Curated premium African products across categories.</p>
-            </div>
-            <a href="/collection/all" className="inline-flex items-center rounded-full bg-[#F44235] px-6 py-3 text-sm font-semibold text-white hover:bg-[#E53935] transition-colors">
-              Shop All
-            </a>
-          </div>
-        </div>
-
-        <div className="mt-10 grid grid-cols-2 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-6">
-          {products.slice(0, showAllHandpicked ? products.length : 4).map((product, i) => (
-            <div key={product.id} className={i >= 2 && !showAllHandpicked ? 'hidden sm:block' : ''}>
-              <ProductCard product={product} />
-            </div>
-          ))}
-        </div>
-        <div className="mt-8 text-center">
-          <button
-            onClick={() => setShowAllHandpicked(!showAllHandpicked)}
-            className="inline-flex items-center gap-2 px-6 py-3 rounded-lg border border-[#028014] text-[#028014] font-semibold text-sm hover:bg-[#028014] hover:text-white transition-colors"
-          >
-            {showAllHandpicked ? 'Show Less' : `Load More (${products.length - 4} more)`}
-            <svg
-              xmlns="http://www.w3.org/2000/svg"
-              width="16"
-              height="16"
-              viewBox="0 0 24 24"
-              fill="none"
-              stroke="currentColor"
-              strokeWidth="2"
-              strokeLinecap="round"
-              strokeLinejoin="round"
-              className={`transition-transform ${showAllHandpicked ? 'rotate-180' : ''}`}
-            >
-              <polyline points="6 9 12 15 18 9" />
-            </svg>
-          </button>
-        </div>
-      </section>
-
-      <section className="max-w-7xl mx-auto px-6 py-12">
         <div className="rounded-3xl border border-[#0f2262] bg-[#f9fafb] p-8 shadow-sm">
-          <div className="flex items-center justify-between bg-[#028014] text-white -m-8 p-6 rounded-t-3xl -mb-0">
+          <div className="flex items-center justify-between bg-[#028014] text-white -m-8 p-6 rounded-t-3xl mb-0">
             <p className="text-sm font-semibold uppercase text-[#e6f4ea]">Track your order</p>
           </div>
           <div className="mt-8">

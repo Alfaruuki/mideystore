@@ -12,19 +12,21 @@ export default function CartPage() {
   const [couponCode, setCouponCode] = useState('');
   const [couponApplied, setCouponApplied] = useState(false);
   const [deliveryMethod, setDeliveryMethod] = useState<'pickup' | 'netherlands' | 'outside-nl'>('pickup');
-  const [address, setAddress] = useState({ street: '', city: '', postcode: '', country: 'Netherlands', email: '', phone: '' });
-
-  useEffect(() => {
-    // Pre-fill from localStorage if user is logged in
+  const [address, setAddress] = useState(() => {
+    const base = { street: '', city: '', postcode: '', country: 'Netherlands', email: '', phone: '' };
     try {
       const stored = window.localStorage.getItem('mideyUser');
-      if (stored) {
-        const user = JSON.parse(stored);
-        if (user.email) setAddress(prev => ({ ...prev, email: user.email }));
-        if (user.phone) setAddress(prev => ({ ...prev, phone: user.phone }));
-      }
-    } catch {}
-  }, []);
+      if (!stored) return base;
+      const user = JSON.parse(stored);
+      return {
+        ...base,
+        email: typeof user.email === 'string' ? user.email : '',
+        phone: typeof user.phone === 'string' ? user.phone : '',
+      };
+    } catch {
+      return base;
+    }
+  });
 
   const countries = [
     { value: 'Netherlands', label: 'Netherlands' },
